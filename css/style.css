@@ -1,0 +1,5 @@
+
+body{font-family:Arial,sans-serif;margin:20px}
+#app{display:flex;gap:20px}
+canvas{border:1px solid #333}
+#panel{width:300px}
