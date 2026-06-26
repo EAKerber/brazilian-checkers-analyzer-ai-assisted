@@ -1,19 +1,28 @@
 {
-  "version": "bootstrap-v1",
+  "version": "iteration-1-rules",
   "modules": [
     "README.md",
     "MANIFEST.json",
+    "index.html",
+    "css/style.css",
+    "js/app.js",
     "js/core/constants.js",
     "js/core/board.js",
     "js/core/move.js",
     "js/core/state.js",
-    "js/app.js"
-  ],
-  "next_step": [
-    "js/rules/moveGenerator.js",
+    "js/core/notation.js",
     "js/rules/captureRules.js",
+    "js/rules/moveGenerator.js",
     "js/rules/promotionRules.js",
     "js/rules/victoryRules.js",
-    "js/rules/legality.js"
+    "js/rules/legality.js",
+    "tests/samples.js",
+    "tests/rules.test.js"
+  ],
+  "next_step": [
+    "applyMoveToState",
+    "integrate rules into app flow",
+    "build minimal board interaction UI",
+    "start evaluation module"
   ]
 }

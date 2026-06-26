@@ -1,100 +1,124 @@
-# Checkers Analyzer — Bootstrap v1
+# Checkers Analyzer — Iteration 1
 
-Este repositório inicia a construção do projeto em etapas pequenas e estáveis.
+Este repositório continua a construção modular de um analisador/jogo de damas brasileiras 8x8.
+A prioridade desta iteração foi iniciar a camada de regras sem reescrever o núcleo já estabelecido.
 
-## Objetivo
+## Objetivo desta etapa
 
-Construir um analisador/jogo de **damas brasileiras 8x8** em **HTML/CSS/JS puro**, mas começando pela base estrutural:
-- estados;
-- tabuleiro;
-- representação de jogadas;
-- contratos entre módulos;
-- preservação do que já existe.
-
-Nesta fase **não** há interface completa, engine de IA ou regras completas.  
-A prioridade é deixar a próxima iteração capaz de **ler, entender e complementar** sem reescrever o núcleo.
+Adicionar um conjunto funcional de módulos de regras que permita à próxima iteração:
+- gerar jogadas legais;
+- aplicar captura obrigatória;
+- lidar com múltiplas capturas;
+- reconhecer promoção;
+- validar lances;
+- detectar estados terminais básicos;
+- manter contratos claros entre módulos.
 
 ---
 
 ## Estado atual
 
-### Implementado
+### Núcleo existente
 - `js/core/constants.js`
 - `js/core/board.js`
 - `js/core/move.js`
 - `js/core/state.js`
-- `js/app.js` como ponto de entrada mínimo
+- `js/core/notation.js`
+- `js/app.js`
 
-### O que já funciona
+### Regras adicionadas nesta iteração
+- `js/rules/captureRules.js`
+- `js/rules/moveGenerator.js`
+- `js/rules/promotionRules.js`
+- `js/rules/victoryRules.js`
+- `js/rules/legality.js`
+
+### Apoio adicional
+- `tests/samples.js`
+- `tests/rules.test.js`
+- `index.html`
+- `css/style.css`
+
+---
+
+## O que já funciona
+
+### Núcleo
 - criação do tabuleiro inicial;
-- clonagem do tabuleiro;
-- representação de peças;
-- criação/serialização básica de movimentos;
-- criação de estado inicial da partida;
+- clonagem de tabuleiro e estado;
+- representação de jogadas;
 - histórico de snapshots;
-- desfazer básico de estado;
-- troca de turno.
+- desfazer básico;
+- troca de turno;
+- notação interna simples.
 
-### O que ainda está parcial ou ausente
-- geração de jogadas legais;
-- capturas obrigatórias;
+### Regras
+- geração de movimentos simples;
+- captura obrigatória;
 - múltiplas capturas;
-- promoção;
-- dama brasileira completa;
-- vitória/empate;
-- IA;
-- avaliação;
-- análise de variantes;
-- interface visual completa.
+- captura de homem em todas as diagonais;
+- captura de dama em raio longo;
+- movimentos de dama em diagonal longa;
+- promoção ao fim do lance;
+- validação de jogadas por comparação com a lista legal;
+- detecção básica de fim de jogo por ausência de peças ou de jogadas legais.
+
+---
+
+## O que continua parcial ou ausente
+
+- interface de jogo completa;
+- aplicação visual de jogadas;
+- seleção/arraste de peças;
+- IA / minimax / alpha-beta;
+- avaliação explicável;
+- variantes futuras;
+- treinador;
+- flechas e marcações;
+- aberturas;
+- testes automatizados executados em pipeline.
 
 ---
 
 ## Contratos principais
 
 ### Tabuleiro
-O tabuleiro é representado como uma matriz `8x8` de números.
+O tabuleiro continua sendo a fonte de verdade e usa uma matriz `8x8`:
 
 - `0` = vazio
-- `1` = dama branca
-- `2` = dama branca coroada
+- `1` = peça branca
+- `2` = dama branca
 - `-1` = peça preta
-- `-2` = dama preta coroada
-
-Os módulos de regras e engine devem tratar este formato como a fonte de verdade.
-
-### Estado de partida
-O estado da partida é um objeto simples contendo:
-- `board`
-- `turn`
-- `history`
-- `future`
-- `selected`
-- `pendingCapture`
-- `gameOver`
-- `winner`
-- `draw`
-- `status`
-- `mode`
-- `analysis`
-
-Este formato deve ser preservado e estendido, não substituído sem necessidade.
+- `-2` = dama preta
 
 ### Movimento
-Movimentos são descritos como objetos com:
+Os movimentos continuam representados por objetos com:
 - `from`
 - `to`
 - `captures`
+- `path`
 - `promotion`
 - `kind`
 - `turnBefore`
 - `turnAfter`
-- `path`
 - `meta`
 
-O próximo passo deve ampliar isso para suportar:
-- capturas múltiplas;
-- sequência de lances;
-- notação textual.
+Nesta etapa, o movimento passa a poder representar:
+- captura única;
+- múltiplas capturas;
+- promoção ao final da sequência.
+
+### Regras
+A implementação atual segue o princípio de **captura obrigatória** e, para capturas, mantém apenas as sequências com o maior número de peças capturadas disponíveis na posição.
+
+---
+
+## Observações sobre as regras
+
+Nesta etapa foi priorizado um modelo compatível com damas brasileiras 8x8, com:
+- damas voadoras;
+- man capturando em diagonal em qualquer direção;
+- promoção ao final do lance, não no meio da sequência.
 
 ---
 
@@ -104,13 +128,11 @@ O próximo passo deve ampliar isso para suportar:
 checkers-analyzer/
 ├── README.md
 ├── MANIFEST.json
+├── index.html
+├── css/
 ├── js/
 │   ├── app.js
 │   ├── core/
-│   │   ├── constants.js
-│   │   ├── board.js
-│   │   ├── move.js
-│   │   └── state.js
 │   ├── rules/
 │   ├── engine/
 │   ├── analysis/
@@ -119,64 +141,36 @@ checkers-analyzer/
 └── tests/
 ```
 
-As próximas etapas devem tender para esta estrutura sem destruir os módulos já criados.
-
----
-
-## Ordem recomendada de construção
-
-1. Núcleo de estado
-2. Representação de jogadas
-3. Geração de movimentos básicos
-4. Captura obrigatória
-5. Capturas múltiplas
-6. Promoção e dama brasileira
-7. Vitória/empate
-8. Histórico e desfazer completo
-9. Testes das regras
-10. Avaliação explicável
-11. Minimax
-12. Alpha-beta
-13. Ordenação e cache
-14. Variantes
-15. Treinador
-16. Interface mínima
-17. Painel analítico
-18. Flechas e marcações
-19. Aberturas e estilos
-
 ---
 
 ## Próximo passo recomendado
 
-O próximo módulo lógico é:
+O próximo passo mais lógico é avançar para a aplicação das regras no estado e na interface mínima:
 
-- `js/rules/moveGenerator.js`
-- `js/rules/captureRules.js`
-- `js/rules/promotionRules.js`
-- `js/rules/victoryRules.js`
-- `js/rules/legality.js`
+- conectar `generateLegalMoves()` ao fluxo de partida;
+- criar uma função de aplicação de jogadas ao estado;
+- usar `legality.js` para impedir lances inválidos;
+- iniciar uma interface mínima de teste, sem ainda entrar em IA.
 
-Mas antes disso, a próxima iteração pode também fortalecer `js/core/move.js` e `js/core/state.js` para suportarem capturas encadeadas.
+Depois disso, a próxima camada natural é avaliação e busca.
 
 ---
 
-## Regras para iterações futuras
+## Regras para futuras iterações
 
-Ao receber este bootstrap novamente:
+Ao receber este projeto novamente:
 - ler este README antes de implementar;
-- adicionar novos módulos sem apagar os antigos;
-- ampliar contratos em vez de redefini-los;
-- atualizar este README ao final;
-- registrar o que foi concluído;
-- registrar o que ainda falta.
+- preservar os arquivos do núcleo já existentes;
+- adicionar módulos novos sem apagar os anteriores;
+- atualizar o README com o novo estado;
+- registrar o que foi implementado e o que ficou pendente.
 
 ---
 
-## Critério de sucesso desta fase
+## Critério de sucesso desta etapa
 
-Este bootstrap cumpre seu papel se a próxima iteração conseguir:
-- entender a estrutura sem perguntas adicionais;
-- criar o próximo módulo sem quebrar o núcleo;
-- usar este README como memória do projeto;
-- continuar a evolução de forma incremental.
+A etapa é útil se a próxima iteração conseguir:
+- gerar jogadas legais a partir do núcleo atual;
+- validar lances;
+- continuar o projeto sem reestruturar do zero;
+- construir sobre o que já existe em vez de substituir.

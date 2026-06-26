@@ -58,6 +58,23 @@ export function coordToString([x, y]) {
   return `${x},${y}`;
 }
 
+export function moveKey(move) {
+  if (!move) return "";
+  const normalized = {
+    from: move.from?.map(Number),
+    to: move.to?.map(Number),
+    captures: Array.isArray(move.captures) ? move.captures.map((sq) => sq.map(Number)) : [],
+    path: Array.isArray(move.path) ? move.path.map((sq) => sq.map(Number)) : [],
+    promotion: Boolean(move.promotion),
+    kind: move.kind ?? null,
+  };
+  return JSON.stringify(normalized);
+}
+
+export function sameMove(a, b) {
+  return moveKey(a) === moveKey(b);
+}
+
 export function serializeMove(move) {
   return JSON.stringify(move);
 }

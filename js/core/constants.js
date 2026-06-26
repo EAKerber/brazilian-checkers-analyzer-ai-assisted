@@ -48,3 +48,25 @@ export const STARTING_ROWS = Object.freeze({
   BLACK: [0, 1, 2],
   WHITE: [5, 6, 7],
 });
+
+export const DIAGONAL_VECTORS = Object.freeze([
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+]);
+
+export const WHITE_FORWARD_VECTORS = Object.freeze([
+  [-1, -1],
+  [1, -1],
+]);
+
+export const BLACK_FORWARD_VECTORS = Object.freeze([
+  [-1, 1],
+  [1, 1],
+]);
+
+export const PROMOTION_ROWS = Object.freeze({
+  [SIDES.WHITE]: 0,
+  [SIDES.BLACK]: BOARD_SIZE - 1,
+});
