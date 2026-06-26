@@ -1,6 +1,0 @@
-
-body{font-family:Arial;margin:20px}
-.layout{display:flex;gap:20px}
-#board{border:1px solid #222}
-.side{width:320px}
-#history{height:400px;overflow:auto;border:1px solid #ccc;padding:5px}

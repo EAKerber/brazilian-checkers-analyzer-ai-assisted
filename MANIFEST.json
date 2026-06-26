@@ -1,0 +1,19 @@
+{
+  "version": "bootstrap-v1",
+  "modules": [
+    "README.md",
+    "MANIFEST.json",
+    "js/core/constants.js",
+    "js/core/board.js",
+    "js/core/move.js",
+    "js/core/state.js",
+    "js/app.js"
+  ],
+  "next_step": [
+    "js/rules/moveGenerator.js",
+    "js/rules/captureRules.js",
+    "js/rules/promotionRules.js",
+    "js/rules/victoryRules.js",
+    "js/rules/legality.js"
+  ]
+}
