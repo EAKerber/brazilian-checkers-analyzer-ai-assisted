@@ -51,6 +51,7 @@
       <div class="panel-section">
         <h2>Avaliação</h2>
         <div class="meta">Resumo: ${analysis.lastEvaluation?.summary || "—"}</div>
+        <div class="meta">Transposição: ${state.analysis?.transpositionSize ?? "—"}</div>
         ${factorEntries || "<div class='meta'>Aguardando análise.</div>"}
       </div>
 

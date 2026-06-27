@@ -1,3 +1,4 @@
+
 (function (global) {
   const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
   const { BOARD_SIZE, PIECES, SIDES } = CA.constants;
@@ -19,11 +20,26 @@
     return null;
   }
 
+  function makeLabels() {
+    const files = Array.from({ length: BOARD_SIZE }, (_, x) => `<div class="board-label">${String.fromCharCode(97 + x)}</div>`).join("");
+    const ranks = Array.from({ length: BOARD_SIZE }, (_, y) => `<div class="board-label">${BOARD_SIZE - y}</div>`).join("");
+    return { files, ranks };
+  }
+
   function renderBoard(boardEl, state, selectedMoves, onSquareClick) {
     if (!boardEl) return;
-    boardEl.innerHTML = "";
-    boardEl.className = "board";
+    const { files, ranks } = makeLabels();
 
+    boardEl.innerHTML = `
+      <div class="board-frame">
+        <div class="board-corner"></div>
+        <div class="board-files">${files}</div>
+        <div class="board-ranks">${ranks}</div>
+        <div class="board-grid"></div>
+      </div>
+    `;
+
+    const grid = boardEl.querySelector(".board-grid");
     const legalTargets = new Map();
     for (const move of selectedMoves) legalTargets.set(`${move.to[0]},${move.to[1]}`, move);
 
@@ -56,7 +72,7 @@
         }
 
         cell.addEventListener("click", () => onSquareClick(x, y));
-        boardEl.appendChild(cell);
+        grid.appendChild(cell);
       }
     }
   }

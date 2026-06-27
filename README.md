@@ -9,7 +9,9 @@ Esta iteração adiciona a primeira camada de engine sobre a base jogável.
 - adicionar busca minimax com poda alpha-beta;
 - ordenar jogadas para melhorar a busca;
 - expor melhor lance e piores lances no painel;
-- manter a estrutura compatível com abertura local por `file://`.
+- manter a estrutura compatível com abertura local por `file://`;
+- adicionar coordenadas laterais do tabuleiro;
+- preparar transposition table para a próxima expansão.
 
 ---
 
@@ -33,6 +35,7 @@ Esta iteração adiciona a primeira camada de engine sobre a base jogável.
 ### Engine adicionada nesta iteração
 - `js/engine/evaluation.js`
 - `js/engine/ordering.js`
+- `js/engine/transposition.js`
 - `js/engine/alphabeta.js`
 - `js/engine/minimax.js`
 
@@ -169,10 +172,10 @@ A interface usa esses dados para mostrar:
 ## Próximo passo recomendado
 
 A próxima etapa natural é fortalecer a engine com:
-1. transposition table;
-2. mais refinamento de avaliação;
-3. explicação textual dos fatores;
-4. painel de variantes mais profundo.
+1. refinamento de avaliação;
+2. explicação textual dos fatores;
+3. painel de variantes mais profundo;
+4. classificação didática dos lances do usuário.
 
 Depois disso, a interface pode começar a exibir:
 - linha principal completa;

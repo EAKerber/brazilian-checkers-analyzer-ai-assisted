@@ -29,6 +29,7 @@
       state.analysis.principalVariation = searchResult.line || [];
       state.analysis.topMoves = searchResult.topMoves || [];
       state.analysis.bottomMoves = searchResult.bottomMoves || [];
+      state.analysis.transpositionSize = searchResult.transpositionSize ?? null;
     }
 
     function recomputeSelectedMoves() {

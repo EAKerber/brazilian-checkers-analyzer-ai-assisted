@@ -1,5 +1,5 @@
 {
-  "version": "iteration-4-engine",
+  "version": "iteration-5-ui-coordinates-transposition",
   "format": "classic-scripts",
   "entry": "index.html",
   "modules": [
@@ -21,6 +21,7 @@
     "js/rules/applyMove.js",
     "js/engine/evaluation.js",
     "js/engine/ordering.js",
+    "js/engine/transposition.js",
     "js/engine/alphabeta.js",
     "js/engine/minimax.js",
     "js/ui/boardView.js",
@@ -31,7 +32,6 @@
     "tests/engine.test.js"
   ],
   "next_step": [
-    "transposition table",
     "explain.js",
     "variations.js",
     "trainer.js"
