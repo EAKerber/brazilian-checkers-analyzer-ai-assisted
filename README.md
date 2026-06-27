@@ -1,15 +1,15 @@
-# Checkers Analyzer — Iteration 3
+# Checkers Analyzer — Iteration 4
 
-Esta iteração corrige o problema de carregamento no navegador quando o projeto é aberto diretamente por `file://`.
-A versão anterior usava `type="module"`, o que dispara bloqueios de CORS em alguns navegadores ao abrir o HTML localmente.
+Esta iteração adiciona a primeira camada de engine sobre a base jogável.
 
 ## Objetivo desta etapa
 
-- manter o núcleo e as regras já existentes;
-- preservar a estrutura modular conceitual;
-- converter o carregamento para scripts clássicos em ordem;
-- garantir que o tabuleiro renderize sem depender de servidor local;
-- manter o fluxo jogável básico.
+- preservar o tabuleiro renderizado e jogável;
+- adicionar avaliação de posição;
+- adicionar busca minimax com poda alpha-beta;
+- ordenar jogadas para melhorar a busca;
+- expor melhor lance e piores lances no painel;
+- manter a estrutura compatível com abertura local por `file://`.
 
 ---
 
@@ -30,9 +30,13 @@ A versão anterior usava `type="module"`, o que dispara bloqueios de CORS em alg
 - `js/rules/legality.js`
 - `js/rules/applyMove.js`
 
-### Interface mínima
-- `index.html`
-- `css/style.css`
+### Engine adicionada nesta iteração
+- `js/engine/evaluation.js`
+- `js/engine/ordering.js`
+- `js/engine/alphabeta.js`
+- `js/engine/minimax.js`
+
+### Interface
 - `js/ui/boardView.js`
 - `js/ui/panelView.js`
 - `js/ui/events.js`
@@ -43,132 +47,143 @@ A versão anterior usava `type="module"`, o que dispara bloqueios de CORS em alg
 ### Testes
 - `tests/samples.js`
 - `tests/rules.test.js`
+- `tests/engine.test.js`
 
 ---
 
-## O que foi corrigido nesta iteração
+## O que foi adicionado
 
-### 1. Carregamento local
-O projeto agora usa scripts clássicos `<script src="..."></script>` em vez de `type="module"`, evitando o erro de CORS ao abrir `index.html` diretamente via `file://`.
+### Avaliação
+A posição agora recebe uma avaliação heurística com fatores separados:
+- material;
+- mobilidade;
+- centro;
+- promoção iminente;
+- segurança básica.
 
-### 2. Renderização do tabuleiro
-O tabuleiro passa a ser montado pelo DOM em `js/ui/boardView.js`, gerando os 64 botões da malha 8x8.
+A avaliação retorna:
+- pontuação total;
+- fatores individuais;
+- texto resumido;
+- contagem de lances legais.
 
-### 3. Fluxo jogável básico
-A interface mínima continua permitindo:
-- selecionar uma peça;
-- ver lances legais;
-- clicar em uma casa de destino;
-- aplicar o lance;
-- desfazer;
-- reiniciar a partida.
+### Busca
+Foi adicionada uma busca:
+- minimax;
+- alpha-beta;
+- profundidade configurável;
+- linha principal simples.
 
-### 4. Preservação da base
-Os módulos foram mantidos por responsabilidade:
-- núcleo de estado;
-- regras;
-- aplicação do lance;
-- UI;
-- coordenação.
+### Ordenação
+As jogadas são ordenadas por prioridade heurística, favorecendo:
+- capturas;
+- promoções;
+- maior ganho material;
+- melhor controle posicional.
+
+### Painel
+O painel passa a mostrar:
+- melhor lance;
+- pior lance;
+- pontuação da posição;
+- fatores da avaliação;
+- profundidade usada.
 
 ---
 
 ## O que já funciona
 
-- criação do tabuleiro inicial;
-- renderização do tabuleiro no navegador local;
+- abertura local do projeto via `file://`;
+- renderização do tabuleiro;
 - seleção de peças;
-- exibição de lances legais;
+- visualização dos lances legais;
+- aplicação de jogadas;
+- undo;
+- reinício;
 - captura obrigatória;
 - múltiplas capturas;
-- movimento de dama em diagonal longa;
-- promoção ao fim do lance;
-- validação de jogadas;
-- aplicação de jogadas ao estado;
-- histórico de jogadas;
-- desfazer;
-- vitória básica por ausência de peças ou de lances legais;
-- reinício da partida.
+- promoção;
+- vitória básica;
+- avaliação heurística;
+- busca minimax/alpha-beta;
+- exibição de melhor e pior lance no painel.
 
 ---
 
 ## O que continua ausente
 
-- IA / minimax / alpha-beta;
-- avaliação explicável;
-- variantes futuras;
+- IA mais profunda e competitiva;
+- transposition table;
+- quiescence search;
+- aberturas;
+- estilos de jogo;
 - treinador;
 - flechas e marcações;
-- aberturas;
-- persistência externa;
-- testes automatizados em CI;
-- otimizações de busca.
+- persistência;
+- exportação/importação;
+- testes automatizados fora do navegador.
 
 ---
 
-## Contratos preservados
+## Contratos importantes
 
-### Tabuleiro
-A fonte de verdade continua sendo uma matriz 8x8.
+### Avaliação
+`evaluatePosition(board, side, options)` retorna:
 
-- `0` = vazio
-- `1` = peça branca
-- `2` = dama branca
-- `-1` = peça preta
-- `-2` = dama preta
+```js
+{
+  score,
+  perspective,
+  factors: { ... },
+  summary,
+  mobility,
+  legalMoves
+}
+```
 
-### Movimento
-Os movimentos seguem representados como objetos com:
-- `from`
-- `to`
-- `captures`
-- `path`
-- `promotion`
-- `kind`
-- `turnBefore`
-- `turnAfter`
-- `meta`
+### Busca
+`searchBestMove(board, side, depth, options)` retorna:
 
-### Regras
-A regra dominante continua sendo:
-- quando houver captura, apenas capturas são legais;
-- entre capturas, são mantidas as sequências com o maior número de peças capturadas disponíveis na posição.
+```js
+{
+  bestMove,
+  score,
+  depth,
+  line,
+  orderedMoves,
+  topMoves,
+  bottomMoves
+}
+```
+
+### Painel
+A interface usa esses dados para mostrar:
+- melhor lance;
+- três melhores lances;
+- três piores lances;
+- justificativa curta;
+- score da posição.
 
 ---
 
 ## Próximo passo recomendado
 
-A próxima camada natural é iniciar a engine de análise:
-
-1. `js/engine/evaluation.js`
-2. `js/engine/minimax.js`
-3. `js/engine/alphabeta.js`
-4. `js/engine/ordering.js`
+A próxima etapa natural é fortalecer a engine com:
+1. transposition table;
+2. mais refinamento de avaliação;
+3. explicação textual dos fatores;
+4. painel de variantes mais profundo.
 
 Depois disso, a interface pode começar a exibir:
-- melhor lance;
-- pior lance;
-- linha principal;
-- explicações textuais.
+- linha principal completa;
+- ranking de lances;
+- classificação de qualidade da jogada do usuário.
 
 ---
 
-## Regras para a próxima iteração
+## Regras para próximas iterações
 
-Ao receber este projeto novamente:
-- ler este README primeiro;
-- preservar o núcleo e as regras já criados;
-- acrescentar módulos de engine sem remover o fluxo jogável atual;
-- manter o carregamento compatível com `file://` enquanto ainda não houver empacotamento;
-- atualizar o README ao final;
-- não reverter o carregamento clássico sem também fornecer um empacotamento alternativo.
-
----
-
-## Critério de sucesso desta etapa
-
-A etapa é bem-sucedida se:
-- o tabuleiro renderizar ao abrir `index.html` localmente;
-- o fluxo jogável permanecer funcional;
-- o projeto continuar modular por responsabilidades;
-- a próxima iteração possa começar a engine sem consertar o carregamento.
+- preservar os arquivos do núcleo e das regras;
+- ampliar a engine sem reescrever o que já funciona;
+- atualizar README e MANIFEST ao final;
+- manter o carregamento compatível com `file://` enquanto ainda não houver empacotamento.

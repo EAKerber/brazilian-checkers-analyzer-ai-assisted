@@ -153,6 +153,8 @@ button:hover { filter: brightness(1.08); }
 
 .move-list li + li { margin-top: 6px; }
 
+.score { color: var(--muted); }
+
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
 }

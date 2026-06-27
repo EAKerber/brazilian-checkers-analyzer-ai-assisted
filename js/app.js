@@ -3,13 +3,9 @@
   const { createInitialState, resetState, undo, pauseAnalysis, resumeAnalysis } = CA.state;
   const { generateMovesForSquare } = CA.moveGenerator;
   const { applyMoveToState } = CA.applyMove;
-  const { renderBoard } = CA.ui;
-  const { renderPanel } = CA.ui;
-  const { bindUI } = CA.ui;
+  const { renderBoard, renderPanel, bindUI } = CA.ui;
 
-  function isOwnPiece(piece, turn) {
-    return turn === "white" ? piece > 0 : piece < 0;
-  }
+  function isOwnPiece(piece, turn) { return turn === "white" ? piece > 0 : piece < 0; }
 
   function createApp() {
     const state = createInitialState();
@@ -22,27 +18,36 @@
 
     let selectedMoves = [];
 
+    function computeAnalysis() {
+      if (!CA.engine || !CA.engine.evaluatePosition || !CA.engine.findBestMove) return;
+      const evalResult = CA.engine.evaluatePosition(state.board, state.turn);
+      const searchResult = CA.engine.findBestMove(state.board, state.turn, state.analysis.depth || 2);
+      state.analysis.lastEvaluation = evalResult;
+      state.analysis.bestMove = searchResult.bestMove;
+      state.analysis.bestScore = searchResult.score;
+      state.analysis.depth = searchResult.depth;
+      state.analysis.principalVariation = searchResult.line || [];
+      state.analysis.topMoves = searchResult.topMoves || [];
+      state.analysis.bottomMoves = searchResult.bottomMoves || [];
+    }
+
     function recomputeSelectedMoves() {
       selectedMoves = state.selected ? generateMovesForSquare(state.board, state.turn, state.selected) : [];
     }
 
     function render() {
+      computeAnalysis();
       recomputeSelectedMoves();
       renderBoard(boardEl, state, selectedMoves, handleSquareClick);
       renderPanel(panelEl, state, selectedMoves);
-
-      if (statusEl) {
-        statusEl.textContent = state.gameOver ? (state.draw ? "Empate." : `Vencedor: ${state.winner}`) : `Turno atual: ${state.turn}`;
-      }
+      if (statusEl) statusEl.textContent = state.gameOver ? (state.draw ? "Empate." : `Vencedor: ${state.winner}`) : `Turno atual: ${state.turn}`;
     }
 
     function handleSquareClick(x, y) {
       if (state.gameOver) return;
-
       const piece = state.board[y][x];
-      const selected = state.selected;
 
-      if (selected) {
+      if (state.selected) {
         const move = selectedMoves.find((candidate) => candidate.to[0] === x && candidate.to[1] === y);
         if (move) {
           applyMoveToState(state, move);
@@ -61,45 +66,20 @@
       render();
     }
 
-    function handleNewGame() {
-      resetState(state);
-      render();
-    }
+    function handleNewGame() { resetState(state); render(); }
+    function handleUndo() { undo(state); render(); }
+    function handleTogglePause() { state.mode.aiPaused ? resumeAnalysis(state) : pauseAnalysis(state); render(); }
 
-    function handleUndo() {
-      undo(state);
-      render();
-    }
-
-    function handleTogglePause() {
-      if (state.mode.aiPaused) resumeAnalysis(state);
-      else pauseAnalysis(state);
-      render();
-    }
-
-    bindUI({
-      boardEl,
-      newGameEl,
-      undoEl,
-      pauseEl,
-      onCellClick: handleSquareClick,
-      onNewGame: handleNewGame,
-      onUndo: handleUndo,
-      onTogglePause: handleTogglePause,
-    });
-
+    bindUI({ boardEl, newGameEl, undoEl, pauseEl, onCellClick: handleSquareClick, onNewGame: handleNewGame, onUndo: handleUndo, onTogglePause: handleTogglePause });
     render();
     return { state, render };
   }
 
   function bootstrap() {
     if (typeof document === "undefined") return null;
-    const host = document.getElementById("app-root");
-    if (!host) return null;
     return createApp();
   }
 
   global.CheckersAnalyzerApp = { createApp, bootstrap };
-
   document.addEventListener("DOMContentLoaded", bootstrap);
 })(window);

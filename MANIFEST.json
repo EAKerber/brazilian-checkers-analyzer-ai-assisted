@@ -1,5 +1,5 @@
 {
-  "version": "iteration-3-file-protocol-fix",
+  "version": "iteration-4-engine",
   "format": "classic-scripts",
   "entry": "index.html",
   "modules": [
@@ -19,16 +19,21 @@
     "js/rules/victoryRules.js",
     "js/rules/legality.js",
     "js/rules/applyMove.js",
+    "js/engine/evaluation.js",
+    "js/engine/ordering.js",
+    "js/engine/alphabeta.js",
+    "js/engine/minimax.js",
     "js/ui/boardView.js",
     "js/ui/panelView.js",
     "js/ui/events.js",
     "tests/samples.js",
-    "tests/rules.test.js"
+    "tests/rules.test.js",
+    "tests/engine.test.js"
   ],
   "next_step": [
-    "engine/evaluation.js",
-    "engine/minimax.js",
-    "engine/alphabeta.js",
-    "engine/ordering.js"
+    "transposition table",
+    "explain.js",
+    "variations.js",
+    "trainer.js"
   ]
 }

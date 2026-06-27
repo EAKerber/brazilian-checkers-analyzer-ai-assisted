@@ -12,28 +12,46 @@
     return `Em andamento — turno: ${state.turn}`;
   }
 
+  function renderMoveList(moves) {
+    if (!moves || !moves.length) return "<li>Nenhum lance encontrado</li>";
+    return moves.map((move, index) => `<li><strong>${index + 1}.</strong> ${move.notation || moveToNotation(move.move || move)}${move.move && move.move.promotion ? " (promoção)" : ""} <span class="score">[${move.score ?? ""}]</span></li>`).join("");
+  }
+
   function renderPanel(panelEl, state, selectedMoves) {
     if (!panelEl) return;
-
-    const captureCount = selectedMoves.length > 0 ? selectedMoves[0].captures.length : 0;
-    const moveList = selectedMoves.slice(0, 12).map((move, index) => `<li><strong>${index + 1}.</strong> ${moveToNotation(move)}${move.promotion ? " (promoção)" : ""}</li>`).join("");
+    const analysis = state.analysis || {};
+    const factors = analysis.lastEvaluation?.factors || {};
+    const factorEntries = Object.entries(factors).map(([key, value]) => `<div class="meta">${key}: ${value}</div>`).join("");
 
     panelEl.innerHTML = `
       <div class="panel-section">
         <h2>Estado</h2>
         <div class="status">${formatStatus(state)}</div>
         <div class="meta">Jogadas legais selecionadas: ${selectedMoves.length}</div>
-        <div class="meta">Capturas obrigatórias: ${captureCount > 0 ? "sim" : "não"}</div>
+        <div class="meta">Capturas obrigatórias: ${selectedMoves.length && selectedMoves[0].captures.length > 0 ? "sim" : "não"}</div>
       </div>
 
       <div class="panel-section">
-        <h2>Seleção</h2>
-        <div class="meta">${state.selected ? `Casa: ${state.selected[0]},${state.selected[1]}` : "Nenhuma casa selecionada"}</div>
+        <h2>Melhor lance</h2>
+        <div class="meta">${analysis.bestMove ? moveToNotation(analysis.bestMove) : "—"}</div>
+        <div class="meta">Score: ${analysis.bestScore ?? "—"}</div>
+        <div class="meta">Profundidade: ${analysis.depth ?? "—"}</div>
       </div>
 
       <div class="panel-section">
-        <h2>Lances disponíveis</h2>
-        <ol class="move-list">${moveList || "<li>Nenhum lance selecionado</li>"}</ol>
+        <h2>Top 3</h2>
+        <ol class="move-list">${renderMoveList(analysis.topMoves)}</ol>
+      </div>
+
+      <div class="panel-section">
+        <h2>Piores 3</h2>
+        <ol class="move-list">${renderMoveList(analysis.bottomMoves)}</ol>
+      </div>
+
+      <div class="panel-section">
+        <h2>Avaliação</h2>
+        <div class="meta">Resumo: ${analysis.lastEvaluation?.summary || "—"}</div>
+        ${factorEntries || "<div class='meta'>Aguardando análise.</div>"}
       </div>
 
       <div class="panel-section">

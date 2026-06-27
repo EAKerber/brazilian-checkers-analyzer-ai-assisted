@@ -21,7 +21,6 @@
 
   function renderBoard(boardEl, state, selectedMoves, onSquareClick) {
     if (!boardEl) return;
-
     boardEl.innerHTML = "";
     boardEl.className = "board";
 
@@ -34,8 +33,7 @@
         const dark = (x + y) % 2 === 1;
         const piece = state.board[y][x];
         const isSelected = Boolean(state.selected && state.selected[0] === x && state.selected[1] === y);
-        const targetMove = legalTargets.get(`${x},${y}`);
-        const isLegalTarget = Boolean(targetMove);
+        const isLegalTarget = legalTargets.has(`${x},${y}`);
 
         cell.type = "button";
         cell.className = ["cell", dark ? "dark" : "light", isSelected ? "selected" : "", isLegalTarget ? "target" : "", piece ? `piece-${pieceSide(piece)}` : ""].filter(Boolean).join(" ");

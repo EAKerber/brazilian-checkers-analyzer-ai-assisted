@@ -11,7 +11,7 @@
     <header class="header">
       <div>
         <h1>Checkers Analyzer</h1>
-        <p>Damas brasileiras 8x8 — base modular jogável.</p>
+        <p>Damas brasileiras 8x8 — base modular jogável com engine.</p>
       </div>
       <div id="status" class="status-pill"></div>
     </header>
@@ -43,12 +43,18 @@
   <script src="js/rules/legality.js"></script>
   <script src="js/rules/applyMove.js"></script>
 
+  <script src="js/engine/evaluation.js"></script>
+  <script src="js/engine/ordering.js"></script>
+  <script src="js/engine/alphabeta.js"></script>
+  <script src="js/engine/minimax.js"></script>
+
   <script src="js/ui/boardView.js"></script>
   <script src="js/ui/panelView.js"></script>
   <script src="js/ui/events.js"></script>
 
   <script src="tests/samples.js"></script>
   <script src="tests/rules.test.js"></script>
+  <script src="tests/engine.test.js"></script>
 
   <script src="js/app.js"></script>
 </body>
