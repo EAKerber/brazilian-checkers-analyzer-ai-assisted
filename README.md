@@ -1,104 +1,60 @@
-# Checkers Analyzer — Iteration 6
+# Checkers Analyzer — Iteration 7
 
-Esta iteração acrescenta a camada de **análise explicável** sobre a base já jogável e a engine existente.
+Esta iteração amplia a camada de análise e adiciona suporte a aberturas, temas e marcações visuais simples sobre o tabuleiro.
 
-## O que mudou
+## O que entrou
 
-### Novos módulos
-- `js/analysis/annotations.js`
-- `js/analysis/explain.js`
-- `js/analysis/variations.js`
-- `js/analysis/trainer.js`
-
-### Integrações
-- o painel agora exibe leitura da posição;
-- a variante principal é mostrada em texto;
-- o último lance recebe um relatório didático;
-- a classificação do lance usa rótulos como:
-  - Excelente
-  - Boa
-  - Imprecisão
-  - Erro
-  - Erro Grave
-
-### Ajustes de estado
-- o estado passa a registrar o último lance;
-- o último lado a mover também é preservado;
-- a análise anterior ao lance é guardada para comparação.
-
----
+- detecção de abertura por histórico de lances;
+- biblioteca de temas/estilos de jogo;
+- anotação visual de linhas sugeridas;
+- camada de seta/overlay sobre o tabuleiro;
+- preservação do carregamento por `file://`;
+- integração do histórico de lances com a análise.
 
 ## Estado atual
 
 ### Núcleo
-- tabuleiro 8x8;
-- representação de peças;
-- histórico;
+- criação do tabuleiro;
+- histórico de snapshots;
 - undo;
-- notação;
-- carregamento local via `file://`.
+- representação de lances;
+- estado com lastMove e moveHistory.
 
 ### Regras
+- movimento simples;
 - captura obrigatória;
 - múltiplas capturas;
-- movimento de dama;
 - promoção;
-- validação de legalidade;
-- término por ausência de peças ou jogadas.
+- validação;
+- término básico de partida.
 
 ### Engine
-- avaliação explicável em nível de fatores;
+- avaliação estática;
 - ordenação de lances;
+- transposition table;
 - alpha-beta;
 - minimax;
-- tabela de transposição.
+- melhor/piores lances.
 
 ### Análise
-- melhor lance;
-- top 3;
-- piores 3;
+- leitura da posição;
+- explicação do lance;
+- classificação de qualidade;
 - variante principal;
-- leitura de fatores;
-- relatório do lance recente.
+- resumo de alternativas;
+- abertura detectada;
+- tema sugerido;
+- overlay de linhas.
 
-### UI
-- tabuleiro renderizado;
-- letras e números nas bordas;
-- seleção de casas;
-- indicação de destinos legais;
-- destaque do último lance;
-- painel analítico.
+## Próximo passo sugerido
 
----
+A próxima etapa mais útil é tornar a visualização mais analítica e completa:
+- destacar ameaças por casa;
+- mostrar melhor lance com mais contexto;
+- mostrar linhas candidatas no tabuleiro;
+- começar o banco de aberturas mais completo;
+- usar os temas como configuração real de pesos da avaliação.
 
-## O que continua ausente
+## Observação importante
 
-- abertura por banco de repertório;
-- estilos de jogo configuráveis;
-- treinos guiados;
-- setas/annotações gráficas;
-- persistência de partidas;
-- visualização profunda de árvore de variantes;
-- modo IA vs IA completo;
-- otimizações avançadas de busca.
-
----
-
-## Próximo passo recomendado
-
-A próxima camada natural é a **persistência analítica** e o refinamento da IA:
-1. consolidar `openings.js` e `themes.js`;
-2. transformar os rótulos de qualidade em feedback mais rico;
-3. adicionar marcadores visuais no tabuleiro para ameaças e linhas sugeridas;
-4. separar a busca do turno da exibição para reduzir trabalho repetido.
-
----
-
-## Regra para a próxima iteração
-
-Ao receber esta base novamente:
-- preservar os módulos de análise;
-- não remover a explicação do lance recente;
-- continuar acrescentando arquivos novos;
-- atualizar este README ao final;
-- manter compatibilidade com carregamento local enquanto não houver empacotamento.
+A interface já renderiza sem servidor local. O fluxo atual continua sendo compatível com abrir o HTML diretamente.

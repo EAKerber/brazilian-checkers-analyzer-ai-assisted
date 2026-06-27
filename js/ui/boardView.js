@@ -1,4 +1,3 @@
-
 (function (global) {
   const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
   const { BOARD_SIZE, PIECES, SIDES } = CA.constants;
@@ -35,6 +34,7 @@
         <div class="board-corner"></div>
         <div class="board-files">${files}</div>
         <div class="board-ranks">${ranks}</div>
+        <div class="board-overlay"></div>
         <div class="board-grid"></div>
       </div>
     `;
@@ -79,6 +79,10 @@
         cell.addEventListener("click", () => onSquareClick(x, y));
         grid.appendChild(cell);
       }
+    }
+
+    if (CA.ui.renderArrows) {
+      CA.ui.renderArrows(boardEl, state.analysis?.arrowAnnotations || []);
     }
   }
 

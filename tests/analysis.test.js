@@ -17,9 +17,21 @@
     if (!q || q.label !== "Boa") throw new Error("quality classifier should label moderate deltas as Boa");
   }
 
+  function testOpeningDetection() {
+    const opening = CA.data.detectOpening([]);
+    if (!opening || typeof opening.name !== "string") throw new Error("opening detection should return structured data");
+  }
+
+  function testThemeLibrary() {
+    const theme = CA.data.getTheme("positional");
+    if (!theme || theme.id !== "positional") throw new Error("theme library should return the requested theme");
+  }
+
   function runAnalysisTests() {
     testExplainEvaluation();
     testClassifyQuality();
+    testOpeningDetection();
+    testThemeLibrary();
     return true;
   }
 

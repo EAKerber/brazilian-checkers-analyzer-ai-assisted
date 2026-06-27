@@ -5,7 +5,9 @@
   const { applyMoveToState } = CA.applyMove;
   const { renderBoard, renderPanel, bindUI } = CA.ui;
 
-  function isOwnPiece(piece, turn) { return turn === "white" ? piece > 0 : piece < 0; }
+  function isOwnPiece(piece, turn) {
+    return turn === "white" ? piece > 0 : piece < 0;
+  }
 
   function createApp() {
     const state = createInitialState();
@@ -35,6 +37,11 @@
       state.analysis.positionExplanation = CA.analysis.explainEvaluation(evalResult);
       state.analysis.variationSummary = CA.analysis.summarizePrincipalVariation(searchResult.line || []);
       state.analysis.alternativeSummary = CA.analysis.summarizeAlternatives(searchResult.topMoves || [], searchResult.bottomMoves || []);
+
+      const opening = CA.data && CA.data.detectOpening ? CA.data.detectOpening(state.moveHistory || []) : null;
+      state.analysis.opening = opening;
+      state.analysis.theme = CA.data && CA.data.recommendThemeByOpening ? CA.data.recommendThemeByOpening(opening) : null;
+      state.analysis.arrowAnnotations = CA.analysis.buildArrowAnnotations(searchResult.line || [], { limit: 3 });
 
       if (state.lastMove && state.lastMoveAnalysis && CA.engine.alphaBeta) {
         const rootSide = state.lastMoveSide;
@@ -91,11 +98,32 @@
       render();
     }
 
-    function handleNewGame() { resetState(state); render(); }
-    function handleUndo() { undo(state); render(); }
-    function handleTogglePause() { state.mode.aiPaused ? resumeAnalysis(state) : pauseAnalysis(state); render(); }
+    function handleNewGame() {
+      resetState(state);
+      render();
+    }
 
-    bindUI({ boardEl, newGameEl, undoEl, pauseEl, onCellClick: handleSquareClick, onNewGame: handleNewGame, onUndo: handleUndo, onTogglePause: handleTogglePause });
+    function handleUndo() {
+      undo(state);
+      render();
+    }
+
+    function handleTogglePause() {
+      state.mode.aiPaused ? resumeAnalysis(state) : pauseAnalysis(state);
+      render();
+    }
+
+    bindUI({
+      boardEl,
+      newGameEl,
+      undoEl,
+      pauseEl,
+      onCellClick: handleSquareClick,
+      onNewGame: handleNewGame,
+      onUndo: handleUndo,
+      onTogglePause: handleTogglePause,
+    });
+
     render();
     return { state, render };
   }
