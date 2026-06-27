@@ -1,12 +1,15 @@
-# Checkers Analyzer — Iteration 2
+# Checkers Analyzer — Iteration 3
 
-Esta iteração mantém o núcleo e a camada de regras da etapa anterior, e acrescenta o primeiro fluxo jogável:
-aplicação de lances no estado, undo mais consistente e uma interface mínima para selecionar peças e executar jogadas.
+Esta iteração corrige o problema de carregamento no navegador quando o projeto é aberto diretamente por `file://`.
+A versão anterior usava `type="module"`, o que dispara bloqueios de CORS em alguns navegadores ao abrir o HTML localmente.
 
 ## Objetivo desta etapa
 
-Transformar a camada de regras em um fluxo de partida utilizável pelo próprio projeto, sem começar ainda a IA.
-A prioridade foi integrar, não reescrever.
+- manter o núcleo e as regras já existentes;
+- preservar a estrutura modular conceitual;
+- converter o carregamento para scripts clássicos em ordem;
+- garantir que o tabuleiro renderize sem depender de servidor local;
+- manter o fluxo jogável básico.
 
 ---
 
@@ -20,9 +23,9 @@ A prioridade foi integrar, não reescrever.
 - `js/core/notation.js`
 
 ### Regras
+- `js/rules/promotionRules.js`
 - `js/rules/captureRules.js`
 - `js/rules/moveGenerator.js`
-- `js/rules/promotionRules.js`
 - `js/rules/victoryRules.js`
 - `js/rules/legality.js`
 - `js/rules/applyMove.js`
@@ -43,24 +46,53 @@ A prioridade foi integrar, não reescrever.
 
 ---
 
+## O que foi corrigido nesta iteração
+
+### 1. Carregamento local
+O projeto agora usa scripts clássicos `<script src="..."></script>` em vez de `type="module"`, evitando o erro de CORS ao abrir `index.html` diretamente via `file://`.
+
+### 2. Renderização do tabuleiro
+O tabuleiro passa a ser montado pelo DOM em `js/ui/boardView.js`, gerando os 64 botões da malha 8x8.
+
+### 3. Fluxo jogável básico
+A interface mínima continua permitindo:
+- selecionar uma peça;
+- ver lances legais;
+- clicar em uma casa de destino;
+- aplicar o lance;
+- desfazer;
+- reiniciar a partida.
+
+### 4. Preservação da base
+Os módulos foram mantidos por responsabilidade:
+- núcleo de estado;
+- regras;
+- aplicação do lance;
+- UI;
+- coordenação.
+
+---
+
 ## O que já funciona
 
 - criação do tabuleiro inicial;
-- geração de movimentos legais;
+- renderização do tabuleiro no navegador local;
+- seleção de peças;
+- exibição de lances legais;
 - captura obrigatória;
 - múltiplas capturas;
 - movimento de dama em diagonal longa;
 - promoção ao fim do lance;
-- validação de jogadas por comparação com os lances legais;
+- validação de jogadas;
 - aplicação de jogadas ao estado;
 - histórico de jogadas;
 - desfazer;
-- vitória básica por ausência de peças ou de movimentos legais;
-- interface mínima com seleção e execução de lances.
+- vitória básica por ausência de peças ou de lances legais;
+- reinício da partida.
 
 ---
 
-## O que continua parcial ou ausente
+## O que continua ausente
 
 - IA / minimax / alpha-beta;
 - avaliação explicável;
@@ -68,8 +100,9 @@ A prioridade foi integrar, não reescrever.
 - treinador;
 - flechas e marcações;
 - aberturas;
-- integração com persistência externa;
-- testes automatizados em CI.
+- persistência externa;
+- testes automatizados em CI;
+- otimizações de busca.
 
 ---
 
@@ -103,25 +136,9 @@ A regra dominante continua sendo:
 
 ---
 
-## Mudanças principais desta iteração
-
-### Aplicação de jogadas
-Foi criado `js/rules/applyMove.js` para concentrar a transformação do estado após um lance legal.
-
-### Interface
-Foi criada uma interface mínima em DOM puro:
-- clicar em uma peça seleciona;
-- clicar em uma casa legal aplica o lance;
-- o painel lateral mostra turno, status, histórico e lances legais.
-
-### Estado
-O módulo `js/core/state.js` foi ajustado para lidar melhor com snapshots de histórico e undo, sem carregar recursivamente o próprio histórico inteiro.
-
----
-
 ## Próximo passo recomendado
 
-A próxima camada natural é iniciar a parte analítica da engine:
+A próxima camada natural é iniciar a engine de análise:
 
 1. `js/engine/evaluation.js`
 2. `js/engine/minimax.js`
@@ -142,15 +159,16 @@ Ao receber este projeto novamente:
 - ler este README primeiro;
 - preservar o núcleo e as regras já criados;
 - acrescentar módulos de engine sem remover o fluxo jogável atual;
+- manter o carregamento compatível com `file://` enquanto ainda não houver empacotamento;
 - atualizar o README ao final;
-- manter `applyMove.js` como ponto central da transformação do estado.
+- não reverter o carregamento clássico sem também fornecer um empacotamento alternativo.
 
 ---
 
 ## Critério de sucesso desta etapa
 
 A etapa é bem-sucedida se:
-- o projeto continuar jogável;
-- o estado e o undo permanecerem coerentes;
-- as regras continuarem válidas;
-- a base ficar pronta para a engine de análise.
+- o tabuleiro renderizar ao abrir `index.html` localmente;
+- o fluxo jogável permanecer funcional;
+- o projeto continuar modular por responsabilidades;
+- a próxima iteração possa começar a engine sem consertar o carregamento.

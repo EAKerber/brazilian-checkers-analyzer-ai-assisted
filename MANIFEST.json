@@ -1,5 +1,7 @@
 {
-  "version": "iteration-2-interactive-flow",
+  "version": "iteration-3-file-protocol-fix",
+  "format": "classic-scripts",
+  "entry": "index.html",
   "modules": [
     "README.md",
     "MANIFEST.json",
@@ -9,11 +11,11 @@
     "js/core/constants.js",
     "js/core/board.js",
     "js/core/move.js",
-    "js/core/state.js",
     "js/core/notation.js",
+    "js/core/state.js",
+    "js/rules/promotionRules.js",
     "js/rules/captureRules.js",
     "js/rules/moveGenerator.js",
-    "js/rules/promotionRules.js",
     "js/rules/victoryRules.js",
     "js/rules/legality.js",
     "js/rules/applyMove.js",
@@ -27,7 +29,6 @@
     "engine/evaluation.js",
     "engine/minimax.js",
     "engine/alphabeta.js",
-    "engine/ordering.js",
-    "engine/transposition.js"
+    "engine/ordering.js"
   ]
 }

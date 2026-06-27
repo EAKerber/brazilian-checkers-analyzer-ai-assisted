@@ -1,31 +1,27 @@
-/**
- * Legality helpers for validating user or engine moves.
- */
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { moveKey, sameMove } = CA.move;
+  const { generateLegalMoves } = CA.moveGenerator;
 
-import { moveKey, sameMove } from "../core/move.js";
-import { generateLegalMoves } from "./moveGenerator.js";
+  function isLegalMove(board, side, candidateMove, options = {}) {
+    return findMatchingLegalMove(board, side, candidateMove, options) !== null;
+  }
 
-export function isLegalMove(board, side, candidateMove, options = {}) {
-  return findMatchingLegalMove(board, side, candidateMove, options) !== null;
-}
+  function findMatchingLegalMove(board, side, candidateMove, options = {}) {
+    const legalMoves = generateLegalMoves(board, side, options);
+    const candidateKey = moveKey(candidateMove);
 
-export function findMatchingLegalMove(board, side, candidateMove, options = {}) {
-  const legalMoves = generateLegalMoves(board, side, options);
-  const candidateKey = moveKey(candidateMove);
-
-  for (const legalMove of legalMoves) {
-    if (moveKey(legalMove) === candidateKey || sameMove(legalMove, candidateMove)) {
-      return legalMove;
+    for (const legalMove of legalMoves) {
+      if (moveKey(legalMove) === candidateKey || sameMove(legalMove, candidateMove)) return legalMove;
     }
+    return null;
   }
 
-  return null;
-}
-
-export function assertLegalMove(board, side, candidateMove, options = {}) {
-  const match = findMatchingLegalMove(board, side, candidateMove, options);
-  if (!match) {
-    throw new Error("Illegal move.");
+  function assertLegalMove(board, side, candidateMove, options = {}) {
+    const match = findMatchingLegalMove(board, side, candidateMove, options);
+    if (!match) throw new Error("Illegal move.");
+    return match;
   }
-  return match;
-}
+
+  CA.legality = { isLegalMove, findMatchingLegalMove, assertLegalMove };
+})(window);

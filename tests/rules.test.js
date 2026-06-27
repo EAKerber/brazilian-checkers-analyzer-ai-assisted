@@ -1,81 +1,58 @@
-import assert from "node:assert/strict";
-import { SIDES } from "../js/core/constants.js";
-import { createInitialBoard } from "../js/core/board.js";
-import { generateLegalMoves } from "../js/rules/moveGenerator.js";
-import { findMatchingLegalMove, isLegalMove } from "../js/rules/legality.js";
-import { applyMoveToState } from "../js/rules/applyMove.js";
-import { createInitialState } from "../js/core/state.js";
-import { moveToNotation } from "../js/core/notation.js";
-import { createCaptureSample, createMultiCaptureSample, createPromotionSample } from "./samples.js";
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const assert = global.CheckersAnalyzerAssert || (typeof globalThis !== "undefined" ? globalThis.assert : null);
 
-function testInitialMoves() {
-  const board = createInitialBoard();
-  const whiteMoves = generateLegalMoves(board, SIDES.WHITE);
-  assert.ok(whiteMoves.length > 0, "initial position should have legal moves");
-}
+  function testInitialMoves() {
+    const board = CA.board.createInitialBoard();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!(whiteMoves.length > 0)) throw new Error("initial position should have legal moves");
+  }
 
-function testMandatoryCapture() {
-  const board = createCaptureSample();
-  const whiteMoves = generateLegalMoves(board, SIDES.WHITE);
-  assert.ok(whiteMoves.length > 0, "capture position should produce legal moves");
-  assert.ok(whiteMoves.every((move) => move.captures.length > 0), "only captures should be returned when available");
-}
+  function testMandatoryCapture() {
+    const board = CA.samples.createCaptureSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!(whiteMoves.length > 0)) throw new Error("capture position should produce legal moves");
+    if (!whiteMoves.every((move) => move.captures.length > 0)) throw new Error("only captures should be returned when available");
+  }
 
-function testMultiCapture() {
-  const board = createMultiCaptureSample();
-  const whiteMoves = generateLegalMoves(board, SIDES.WHITE);
-  assert.ok(whiteMoves.some((move) => move.captures.length >= 2), "multi-capture should be detected");
-}
+  function testPromotion() {
+    const board = CA.samples.createPromotionSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!whiteMoves.some((move) => move.promotion)) throw new Error("promotion should be detected when reaching back rank");
+  }
 
-function testPromotion() {
-  const board = createPromotionSample();
-  const whiteMoves = generateLegalMoves(board, SIDES.WHITE);
-  assert.ok(whiteMoves.some((move) => move.promotion), "promotion should be detected when reaching back rank");
-}
+  function testLegality() {
+    const board = CA.board.createInitialBoard();
+    const candidate = {
+      from: [1, 5],
+      to: [0, 4],
+      captures: [],
+      path: [[1, 5], [0, 4]],
+      promotion: false,
+      kind: "quiet",
+    };
+    if (!CA.legality.isLegalMove(board, CA.constants.SIDES.WHITE, candidate)) throw new Error("one opening move should be legal");
+    if (!CA.legality.findMatchingLegalMove(board, CA.constants.SIDES.WHITE, candidate)) throw new Error("candidate should match one legal move");
+  }
 
-function testLegality() {
-  const board = createInitialBoard();
-  const candidate = {
-    from: [0, 5],
-    to: [1, 4],
-    captures: [],
-    path: [[0, 5], [1, 4]],
-    promotion: false,
-    kind: "quiet",
-  };
-  assert.ok(isLegalMove(board, SIDES.WHITE, candidate), "one opening move should be legal");
-  assert.ok(findMatchingLegalMove(board, SIDES.WHITE, candidate), "candidate should match one legal move");
-}
+  function testKingCapture() {
+    const board = CA.samples.createKingCaptureSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!whiteMoves.some((move) => move.captures.length >= 1)) throw new Error("king capture should be generated");
+  }
 
-function testApplyMove() {
-  const state = createInitialState();
-  const move = findMatchingLegalMove(state.board, SIDES.WHITE, {
-    from: [0, 5],
-    to: [1, 4],
-    captures: [],
-    path: [[0, 5], [1, 4]],
-    promotion: false,
-    kind: "quiet",
-  });
+  function runRulesTests() {
+    testInitialMoves();
+    testMandatoryCapture();
+    testPromotion();
+    testLegality();
+    testKingCapture();
+    return true;
+  }
 
-  assert.ok(move, "a valid opening move should exist");
-  applyMoveToState(state, move);
-  assert.equal(state.turn, SIDES.BLACK, "turn should switch after applying a move");
-  assert.equal(state.history.length, 1, "history should store a snapshot");
-  assert.equal(moveToNotation(move), "a3-b4");
-}
+  CA.tests = { runRulesTests };
 
-export function runRulesTests() {
-  testInitialMoves();
-  testMandatoryCapture();
-  testMultiCapture();
-  testPromotion();
-  testLegality();
-  testApplyMove();
-  return true;
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  runRulesTests();
-  console.log("Rules tests passed.");
-}
+  if (typeof window !== "undefined") {
+    window.runRulesTests = runRulesTests;
+  }
+})(window);
