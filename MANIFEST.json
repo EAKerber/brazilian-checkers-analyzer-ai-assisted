@@ -1,5 +1,5 @@
 {
-  "version": "iteration-5-ui-coordinates-transposition",
+  "version": "iteration-6-analysis-layer",
   "format": "classic-scripts",
   "entry": "index.html",
   "modules": [
@@ -24,6 +24,10 @@
     "js/engine/transposition.js",
     "js/engine/alphabeta.js",
     "js/engine/minimax.js",
+    "js/analysis/annotations.js",
+    "js/analysis/explain.js",
+    "js/analysis/variations.js",
+    "js/analysis/trainer.js",
     "js/ui/boardView.js",
     "js/ui/panelView.js",
     "js/ui/events.js",
@@ -32,8 +36,9 @@
     "tests/engine.test.js"
   ],
   "next_step": [
-    "explain.js",
-    "variations.js",
-    "trainer.js"
+    "openings.js",
+    "themes.js",
+    "annotation overlays",
+    "reduced search recomputation"
   ]
 }

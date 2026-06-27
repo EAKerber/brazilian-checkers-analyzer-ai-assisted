@@ -1,192 +1,104 @@
-# Checkers Analyzer — Iteration 4
+# Checkers Analyzer — Iteration 6
 
-Esta iteração adiciona a primeira camada de engine sobre a base jogável.
+Esta iteração acrescenta a camada de **análise explicável** sobre a base já jogável e a engine existente.
 
-## Objetivo desta etapa
+## O que mudou
 
-- preservar o tabuleiro renderizado e jogável;
-- adicionar avaliação de posição;
-- adicionar busca minimax com poda alpha-beta;
-- ordenar jogadas para melhorar a busca;
-- expor melhor lance e piores lances no painel;
-- manter a estrutura compatível com abertura local por `file://`;
-- adicionar coordenadas laterais do tabuleiro;
-- preparar transposition table para a próxima expansão.
+### Novos módulos
+- `js/analysis/annotations.js`
+- `js/analysis/explain.js`
+- `js/analysis/variations.js`
+- `js/analysis/trainer.js`
+
+### Integrações
+- o painel agora exibe leitura da posição;
+- a variante principal é mostrada em texto;
+- o último lance recebe um relatório didático;
+- a classificação do lance usa rótulos como:
+  - Excelente
+  - Boa
+  - Imprecisão
+  - Erro
+  - Erro Grave
+
+### Ajustes de estado
+- o estado passa a registrar o último lance;
+- o último lado a mover também é preservado;
+- a análise anterior ao lance é guardada para comparação.
 
 ---
 
 ## Estado atual
 
 ### Núcleo
-- `js/core/constants.js`
-- `js/core/board.js`
-- `js/core/move.js`
-- `js/core/state.js`
-- `js/core/notation.js`
+- tabuleiro 8x8;
+- representação de peças;
+- histórico;
+- undo;
+- notação;
+- carregamento local via `file://`.
 
 ### Regras
-- `js/rules/promotionRules.js`
-- `js/rules/captureRules.js`
-- `js/rules/moveGenerator.js`
-- `js/rules/victoryRules.js`
-- `js/rules/legality.js`
-- `js/rules/applyMove.js`
-
-### Engine adicionada nesta iteração
-- `js/engine/evaluation.js`
-- `js/engine/ordering.js`
-- `js/engine/transposition.js`
-- `js/engine/alphabeta.js`
-- `js/engine/minimax.js`
-
-### Interface
-- `js/ui/boardView.js`
-- `js/ui/panelView.js`
-- `js/ui/events.js`
-
-### Coordenação
-- `js/app.js`
-
-### Testes
-- `tests/samples.js`
-- `tests/rules.test.js`
-- `tests/engine.test.js`
-
----
-
-## O que foi adicionado
-
-### Avaliação
-A posição agora recebe uma avaliação heurística com fatores separados:
-- material;
-- mobilidade;
-- centro;
-- promoção iminente;
-- segurança básica.
-
-A avaliação retorna:
-- pontuação total;
-- fatores individuais;
-- texto resumido;
-- contagem de lances legais.
-
-### Busca
-Foi adicionada uma busca:
-- minimax;
-- alpha-beta;
-- profundidade configurável;
-- linha principal simples.
-
-### Ordenação
-As jogadas são ordenadas por prioridade heurística, favorecendo:
-- capturas;
-- promoções;
-- maior ganho material;
-- melhor controle posicional.
-
-### Painel
-O painel passa a mostrar:
-- melhor lance;
-- pior lance;
-- pontuação da posição;
-- fatores da avaliação;
-- profundidade usada.
-
----
-
-## O que já funciona
-
-- abertura local do projeto via `file://`;
-- renderização do tabuleiro;
-- seleção de peças;
-- visualização dos lances legais;
-- aplicação de jogadas;
-- undo;
-- reinício;
 - captura obrigatória;
 - múltiplas capturas;
+- movimento de dama;
 - promoção;
-- vitória básica;
-- avaliação heurística;
-- busca minimax/alpha-beta;
-- exibição de melhor e pior lance no painel.
+- validação de legalidade;
+- término por ausência de peças ou jogadas.
+
+### Engine
+- avaliação explicável em nível de fatores;
+- ordenação de lances;
+- alpha-beta;
+- minimax;
+- tabela de transposição.
+
+### Análise
+- melhor lance;
+- top 3;
+- piores 3;
+- variante principal;
+- leitura de fatores;
+- relatório do lance recente.
+
+### UI
+- tabuleiro renderizado;
+- letras e números nas bordas;
+- seleção de casas;
+- indicação de destinos legais;
+- destaque do último lance;
+- painel analítico.
 
 ---
 
 ## O que continua ausente
 
-- IA mais profunda e competitiva;
-- transposition table;
-- quiescence search;
-- aberturas;
-- estilos de jogo;
-- treinador;
-- flechas e marcações;
-- persistência;
-- exportação/importação;
-- testes automatizados fora do navegador.
-
----
-
-## Contratos importantes
-
-### Avaliação
-`evaluatePosition(board, side, options)` retorna:
-
-```js
-{
-  score,
-  perspective,
-  factors: { ... },
-  summary,
-  mobility,
-  legalMoves
-}
-```
-
-### Busca
-`searchBestMove(board, side, depth, options)` retorna:
-
-```js
-{
-  bestMove,
-  score,
-  depth,
-  line,
-  orderedMoves,
-  topMoves,
-  bottomMoves
-}
-```
-
-### Painel
-A interface usa esses dados para mostrar:
-- melhor lance;
-- três melhores lances;
-- três piores lances;
-- justificativa curta;
-- score da posição.
+- abertura por banco de repertório;
+- estilos de jogo configuráveis;
+- treinos guiados;
+- setas/annotações gráficas;
+- persistência de partidas;
+- visualização profunda de árvore de variantes;
+- modo IA vs IA completo;
+- otimizações avançadas de busca.
 
 ---
 
 ## Próximo passo recomendado
 
-A próxima etapa natural é fortalecer a engine com:
-1. refinamento de avaliação;
-2. explicação textual dos fatores;
-3. painel de variantes mais profundo;
-4. classificação didática dos lances do usuário.
-
-Depois disso, a interface pode começar a exibir:
-- linha principal completa;
-- ranking de lances;
-- classificação de qualidade da jogada do usuário.
+A próxima camada natural é a **persistência analítica** e o refinamento da IA:
+1. consolidar `openings.js` e `themes.js`;
+2. transformar os rótulos de qualidade em feedback mais rico;
+3. adicionar marcadores visuais no tabuleiro para ameaças e linhas sugeridas;
+4. separar a busca do turno da exibição para reduzir trabalho repetido.
 
 ---
 
-## Regras para próximas iterações
+## Regra para a próxima iteração
 
-- preservar os arquivos do núcleo e das regras;
-- ampliar a engine sem reescrever o que já funciona;
-- atualizar README e MANIFEST ao final;
-- manter o carregamento compatível com `file://` enquanto ainda não houver empacotamento.
+Ao receber esta base novamente:
+- preservar os módulos de análise;
+- não remover a explicação do lance recente;
+- continuar acrescentando arquivos novos;
+- atualizar este README ao final;
+- manter compatibilidade com carregamento local enquanto não houver empacotamento.

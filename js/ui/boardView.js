@@ -42,6 +42,9 @@
     const grid = boardEl.querySelector(".board-grid");
     const legalTargets = new Map();
     for (const move of selectedMoves) legalTargets.set(`${move.to[0]},${move.to[1]}`, move);
+    const lastMove = state.lastMove || null;
+    const lastFrom = lastMove ? `${lastMove.from[0]},${lastMove.from[1]}` : null;
+    const lastTo = lastMove ? `${lastMove.to[0]},${lastMove.to[1]}` : null;
 
     for (let y = 0; y < BOARD_SIZE; y += 1) {
       for (let x = 0; x < BOARD_SIZE; x += 1) {
@@ -50,9 +53,11 @@
         const piece = state.board[y][x];
         const isSelected = Boolean(state.selected && state.selected[0] === x && state.selected[1] === y);
         const isLegalTarget = legalTargets.has(`${x},${y}`);
+        const isLastFrom = lastFrom === `${x},${y}`;
+        const isLastTo = lastTo === `${x},${y}`;
 
         cell.type = "button";
-        cell.className = ["cell", dark ? "dark" : "light", isSelected ? "selected" : "", isLegalTarget ? "target" : "", piece ? `piece-${pieceSide(piece)}` : ""].filter(Boolean).join(" ");
+        cell.className = ["cell", dark ? "dark" : "light", isSelected ? "selected" : "", isLegalTarget ? "target" : "", isLastFrom ? "last-from" : "", isLastTo ? "last-to" : "", piece ? `piece-${pieceSide(piece)}` : ""].filter(Boolean).join(" ");
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
         cell.setAttribute("aria-label", `${coordToNotation([x, y])}${piece ? ` ${pieceLabel(piece)}` : ""}`);

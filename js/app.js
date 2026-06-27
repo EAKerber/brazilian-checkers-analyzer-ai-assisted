@@ -20,8 +20,10 @@
 
     function computeAnalysis() {
       if (!CA.engine || !CA.engine.evaluatePosition || !CA.engine.findBestMove) return;
+
       const evalResult = CA.engine.evaluatePosition(state.board, state.turn);
       const searchResult = CA.engine.findBestMove(state.board, state.turn, state.analysis.depth || 2);
+
       state.analysis.lastEvaluation = evalResult;
       state.analysis.bestMove = searchResult.bestMove;
       state.analysis.bestScore = searchResult.score;
@@ -30,6 +32,28 @@
       state.analysis.topMoves = searchResult.topMoves || [];
       state.analysis.bottomMoves = searchResult.bottomMoves || [];
       state.analysis.transpositionSize = searchResult.transpositionSize ?? null;
+      state.analysis.positionExplanation = CA.analysis.explainEvaluation(evalResult);
+      state.analysis.variationSummary = CA.analysis.summarizePrincipalVariation(searchResult.line || []);
+      state.analysis.alternativeSummary = CA.analysis.summarizeAlternatives(searchResult.topMoves || [], searchResult.bottomMoves || []);
+
+      if (state.lastMove && state.lastMoveAnalysis && CA.engine.alphaBeta) {
+        const rootSide = state.lastMoveSide;
+        const searchDepth = Math.max(0, (state.lastMoveAnalysis.depth ?? state.analysis.depth ?? 2) - 1);
+        const candidate = CA.engine.alphaBeta(state.board, state.turn, searchDepth, -Infinity, Infinity, rootSide, {
+          transpositionTable: CA.engine.createTranspositionTable(1500),
+        });
+
+        state.analysis.lastMoveReport = CA.analysis.buildMoveReport({
+          playedMove: state.lastMove,
+          playedScore: candidate.score,
+          bestMove: state.lastMoveAnalysis.bestMove,
+          bestScore: state.lastMoveAnalysis.bestScore,
+          depth: state.lastMoveAnalysis.depth,
+          evaluation: state.lastMoveAnalysis.evaluation,
+        });
+      } else {
+        state.analysis.lastMoveReport = null;
+      }
     }
 
     function recomputeSelectedMoves() {
