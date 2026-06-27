@@ -64,25 +64,6 @@ function getQuietMovesForPiece(board, x, y) {
   return moves;
 }
 
-function getMovesForPiece(board, x, y, options = {}) {
-  const piece = board[y]?.[x];
-  if (piece == null || piece === PIECES.EMPTY) return [];
-
-  const side = getPieceSide(piece);
-  if (!side) return [];
-
-  const captureSequences = getCaptureSequencesForSide(board, side, options.forcedFrom ? options.forcedFrom : [x, y]).filter(
-    (move) => move.from[0] === x && move.from[1] === y
-  );
-
-  if (captureSequences.length > 0) {
-    return options.captureOnly ? captureSequences : captureSequences;
-  }
-
-  if (options.captureOnly) return [];
-  return getQuietMovesForPiece(board, x, y);
-}
-
 export function generateLegalMoves(board, side, options = {}) {
   const forcedFrom = options.forcedFrom ?? null;
   const captureOnly = Boolean(options.captureOnly);
@@ -94,7 +75,9 @@ export function generateLegalMoves(board, side, options = {}) {
       if (!isFriendlyPiece(piece, side)) continue;
       if (forcedFrom && (forcedFrom[0] !== x || forcedFrom[1] !== y)) continue;
 
-      const pieceCaptures = getCaptureSequencesForSide(board, side, [x, y]);
+      const pieceCaptures = getCaptureSequencesForSide(board, side, [x, y]).map((move) =>
+        annotateMovePromotion(move, piece)
+      );
       captureMoves.push(...pieceCaptures);
     }
   }
@@ -116,7 +99,7 @@ export function generateLegalMoves(board, side, options = {}) {
       if (!isFriendlyPiece(piece, side)) continue;
       if (forcedFrom && (forcedFrom[0] !== x || forcedFrom[1] !== y)) continue;
 
-      quietMoves.push(...getMovesForPiece(board, x, y, { captureOnly: false, forcedFrom: [x, y] }));
+      quietMoves.push(...getQuietMovesForPiece(board, x, y));
     }
   }
 

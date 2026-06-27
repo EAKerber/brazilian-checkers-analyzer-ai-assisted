@@ -3,7 +3,7 @@
  * Promotion occurs at the end of the move, not mid-sequence.
  */
 
-import { BOARD_SIZE, PIECES, PROMOTION_ROWS, SIDES, MOVE_KIND } from "../core/constants.js";
+import { PROMOTION_ROWS, PIECES, SIDES, MOVE_KIND } from "../core/constants.js";
 
 export function getPieceSide(piece) {
   if (piece > 0) return SIDES.WHITE;
@@ -32,16 +32,9 @@ export function promotePiece(piece) {
   return piece;
 }
 
-export function applyPromotion(board, move, piece) {
-  if (!move) return board;
-  if (!shouldPromote(piece, move.to[1])) return board;
-  board[move.to[1]][move.to[0]] = promotePiece(piece);
-  return board;
-}
-
 export function annotateMovePromotion(move, piece) {
-  const promotion = shouldPromote(piece, move.to[1]);
-  if (!promotion) return move;
+  if (!move) return move;
+  if (!shouldPromote(piece, move.to[1])) return move;
 
   return {
     ...move,

@@ -3,6 +3,9 @@ import { SIDES } from "../js/core/constants.js";
 import { createInitialBoard } from "../js/core/board.js";
 import { generateLegalMoves } from "../js/rules/moveGenerator.js";
 import { findMatchingLegalMove, isLegalMove } from "../js/rules/legality.js";
+import { applyMoveToState } from "../js/rules/applyMove.js";
+import { createInitialState } from "../js/core/state.js";
+import { moveToNotation } from "../js/core/notation.js";
 import { createCaptureSample, createMultiCaptureSample, createPromotionSample } from "./samples.js";
 
 function testInitialMoves() {
@@ -44,12 +47,31 @@ function testLegality() {
   assert.ok(findMatchingLegalMove(board, SIDES.WHITE, candidate), "candidate should match one legal move");
 }
 
+function testApplyMove() {
+  const state = createInitialState();
+  const move = findMatchingLegalMove(state.board, SIDES.WHITE, {
+    from: [0, 5],
+    to: [1, 4],
+    captures: [],
+    path: [[0, 5], [1, 4]],
+    promotion: false,
+    kind: "quiet",
+  });
+
+  assert.ok(move, "a valid opening move should exist");
+  applyMoveToState(state, move);
+  assert.equal(state.turn, SIDES.BLACK, "turn should switch after applying a move");
+  assert.equal(state.history.length, 1, "history should store a snapshot");
+  assert.equal(moveToNotation(move), "a3-b4");
+}
+
 export function runRulesTests() {
   testInitialMoves();
   testMandatoryCapture();
   testMultiCapture();
   testPromotion();
   testLegality();
+  testApplyMove();
   return true;
 }
 

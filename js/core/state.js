@@ -6,6 +6,26 @@
 import { createInitialBoard, cloneBoard } from "./board.js";
 import { GAME_STATUS, DEFAULT_MODES, SIDES } from "./constants.js";
 
+export function createStateSnapshot(state) {
+  return {
+    board: cloneBoard(state.board),
+    turn: state.turn,
+    selected: state.selected ? [...state.selected] : null,
+    pendingCapture: state.pendingCapture ? [...state.pendingCapture] : null,
+    gameOver: state.gameOver,
+    winner: state.winner,
+    draw: state.draw,
+    status: state.status,
+    mode: { ...state.mode },
+    analysis: {
+      ...state.analysis,
+      principalVariation: Array.isArray(state.analysis?.principalVariation)
+        ? state.analysis.principalVariation.map((mv) => ({ ...mv }))
+        : [],
+    },
+  };
+}
+
 export function createInitialState(overrides = {}) {
   return {
     board: createInitialBoard(),
@@ -31,40 +51,20 @@ export function createInitialState(overrides = {}) {
 
 export function cloneState(state) {
   return {
-    ...state,
-    board: cloneBoard(state.board),
-    history: state.history.map((snapshot) => cloneState(snapshot)),
-    future: state.future.map((snapshot) => cloneState(snapshot)),
-    selected: state.selected ? [...state.selected] : null,
-    pendingCapture: state.pendingCapture ? [...state.pendingCapture] : null,
-    mode: { ...state.mode },
-    analysis: {
-      ...state.analysis,
-      principalVariation: state.analysis?.principalVariation
-        ? state.analysis.principalVariation.map((mv) => ({ ...mv }))
-        : [],
-    },
+    ...createStateSnapshot(state),
+    history: state.history.map((snapshot) => ({
+      ...snapshot,
+      board: cloneBoard(snapshot.board),
+    })),
+    future: state.future.map((snapshot) => ({
+      ...snapshot,
+      board: cloneBoard(snapshot.board),
+    })),
   };
 }
 
 export function pushHistory(state) {
-  state.history.push({
-    board: cloneBoard(state.board),
-    turn: state.turn,
-    selected: state.selected ? [...state.selected] : null,
-    pendingCapture: state.pendingCapture ? [...state.pendingCapture] : null,
-    gameOver: state.gameOver,
-    winner: state.winner,
-    draw: state.draw,
-    status: state.status,
-    mode: { ...state.mode },
-    analysis: {
-      ...state.analysis,
-      principalVariation: state.analysis?.principalVariation
-        ? state.analysis.principalVariation.map((mv) => ({ ...mv }))
-        : [],
-    },
-  });
+  state.history.push(createStateSnapshot(state));
   state.future.length = 0;
   return state;
 }
@@ -73,7 +73,7 @@ export function undo(state) {
   const previous = state.history.pop();
   if (!previous) return state;
 
-  state.future.push(cloneState(state));
+  state.future.push(createStateSnapshot(state));
   state.board = cloneBoard(previous.board);
   state.turn = previous.turn;
   state.selected = previous.selected ? [...previous.selected] : null;
@@ -85,7 +85,7 @@ export function undo(state) {
   state.mode = { ...previous.mode };
   state.analysis = {
     ...previous.analysis,
-    principalVariation: previous.analysis?.principalVariation
+    principalVariation: Array.isArray(previous.analysis?.principalVariation)
       ? previous.analysis.principalVariation.map((mv) => ({ ...mv }))
       : [],
   };
@@ -120,5 +120,11 @@ export function resumeAnalysis(state) {
 export function resetState(state) {
   const fresh = createInitialState();
   Object.assign(state, fresh);
+  return state;
+}
+
+export function clearSelection(state) {
+  state.selected = null;
+  state.pendingCapture = null;
   return state;
 }

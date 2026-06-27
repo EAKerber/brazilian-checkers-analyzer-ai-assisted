@@ -3,10 +3,10 @@
  * Kings are flying kings; men capture one step diagonally in any direction.
  */
 
-import { DIAGONAL_VECTORS, PIECES, SIDES } from "../core/constants.js";
+import { DIAGONAL_VECTORS, PIECES } from "../core/constants.js";
 import { cloneBoard, isInsideBoard, setPiece } from "../core/board.js";
 import { createMove } from "../core/move.js";
-import { getPieceSide, isKingPiece, isManPiece } from "./promotionRules.js";
+import { getPieceSide, isKingPiece } from "./promotionRules.js";
 
 function coordKey(x, y) {
   return `${x},${y}`;
@@ -108,7 +108,6 @@ function recurseCaptures(board, x, y, piece, capturedSet, path, captures, result
       continue;
     }
 
-    // Men capture one square over an adjacent enemy, landing one square further.
     const midX = x + dx;
     const midY = y + dy;
     const landX = x + dx * 2;

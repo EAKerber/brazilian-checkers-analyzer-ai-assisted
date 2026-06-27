@@ -110,9 +110,7 @@ export function getAllPieces(board) {
   for (let y = 0; y < BOARD_SIZE; y += 1) {
     for (let x = 0; x < BOARD_SIZE; x += 1) {
       const piece = board[y][x];
-      if (piece !== PIECES.EMPTY) {
-        pieces.push({ x, y, piece });
-      }
+      if (piece !== PIECES.EMPTY) pieces.push({ x, y, piece });
     }
   }
   return pieces;
@@ -123,7 +121,5 @@ export function boardHash(board) {
 }
 
 export function boardToString(board) {
-  return board
-    .map((row) => row.map((cell) => String(cell).padStart(2, " ")).join(" "))
-    .join("\n");
+  return board.map((row) => row.map((cell) => String(cell).padStart(2, " ")).join(" ")).join("\n");
 }
