@@ -4,6 +4,14 @@
   const { generateLegalMoves } = CA.moveGenerator;
   const CENTER = new Set(["2,2","3,2","4,2","5,2","2,3","3,3","4,3","5,3","2,4","3,4","4,4","5,4","2,5","3,5","4,5","5,5"]);
 
+  const DEFAULT_WEIGHTS = {
+    material: 100,
+    mobility: 3,
+    center: 6,
+    promotionThreat: 20,
+    safety: 2,
+  };
+
   function pieceValue(piece) {
     switch (piece) {
       case PIECES.WHITE_MAN: return 100;
@@ -65,6 +73,17 @@
     return score;
   }
 
+  function resolveThemeWeights(options = {}) {
+    if (options.weights) return { ...DEFAULT_WEIGHTS, ...options.weights };
+
+    const theme =
+      options.theme ||
+      (options.themeId && CA.data && CA.data.getTheme ? CA.data.getTheme(options.themeId) : null) ||
+      (CA.data && CA.data.getTheme ? CA.data.getTheme("balanced") : null);
+
+    return { ...DEFAULT_WEIGHTS, ...(theme?.weights || {}) };
+  }
+
   function evaluatePosition(board, side, options = {}) {
     const raw = {
       material: materialScore(board),
@@ -74,14 +93,26 @@
       safety: safetyScore(board),
     };
 
-    const total = raw.material + raw.mobility + raw.center + raw.promotionThreat + raw.safety;
+    const weights = resolveThemeWeights(options);
+    const weighted = {
+      material: raw.material * (weights.material / 100),
+      mobility: raw.mobility * weights.mobility,
+      center: raw.center * weights.center,
+      promotionThreat: raw.promotionThreat * weights.promotionThreat,
+      safety: raw.safety * weights.safety,
+    };
+
+    const total = weighted.material + weighted.mobility + weighted.center + weighted.promotionThreat + weighted.safety;
     const score = side === SIDES.WHITE ? total : -total;
     const legalMoves = generateLegalMoves(board, side, options);
 
     return {
       score,
       perspective: side,
+      theme: options.theme?.name || options.themeId || "balanced",
+      weights,
       factors: raw,
+      weightedFactors: weighted,
       summary: score >= 40 ? "favorece a posição" : score <= -40 ? "desfavorável" : "equilibrada",
       mobility: legalMoves.length,
       legalMoves,

@@ -10,6 +10,9 @@
   --select: #5d7cff;
   --target: #53c28b;
   --arrow: rgba(90, 188, 255, 0.8);
+  --heat-soft: rgba(91, 167, 255, 0.18);
+  --heat-warning: rgba(255, 196, 61, 0.32);
+  --heat-critical: rgba(255, 92, 92, 0.42);
 }
 
 * { box-sizing: border-box; }
@@ -131,6 +134,32 @@ button:hover { filter: brightness(1.08); }
   z-index: 5;
 }
 
+.heatmap-layer,
+.arrow-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heatmap-layer { z-index: 1; }
+.arrow-layer { z-index: 2; }
+
+.heatmap-cell {
+  position: absolute;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-sizing: border-box;
+}
+
+.heatmap-soft { background: var(--heat-soft); }
+.heatmap-warning { background: var(--heat-warning); }
+.heatmap-critical { background: var(--heat-critical); }
+
+.heatmap-high { outline: 1px solid rgba(255,255,255,0.2); }
+.heatmap-medium { outline: 1px solid rgba(255,255,255,0.12); }
+.heatmap-low { outline: 1px solid rgba(255,255,255,0.08); }
+
 .board-grid {
   grid-column: 2;
   grid-row: 2;
@@ -203,6 +232,10 @@ button:hover { filter: brightness(1.08); }
 
 .arrow-segment.arrow-capture { background: linear-gradient(90deg, rgba(255, 90, 90, 0.9), rgba(255, 90, 90, 0.2)); }
 .arrow-segment.arrow-quiet { background: linear-gradient(90deg, rgba(90, 188, 255, 0.9), rgba(90, 188, 255, 0.2)); }
+.arrow-segment.arrow-role-pv { opacity: 0.95; }
+.arrow-segment.arrow-role-candidate { opacity: 0.7; }
+.arrow-segment.arrow-role-top { opacity: 0.8; }
+.arrow-segment.arrow-role-bottom { opacity: 0.45; }
 
 .arrow-tip {
   position: absolute;

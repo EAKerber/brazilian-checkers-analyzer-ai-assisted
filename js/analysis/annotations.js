@@ -40,7 +40,7 @@
     }));
   }
 
-  function movePathToSegments(move, idPrefix = "move") {
+  function movePathToSegments(move, idPrefix = "move", meta = {}) {
     if (!move || !Array.isArray(move.path) || move.path.length < 2) return [];
     const segments = [];
     for (let i = 0; i < move.path.length - 1; i += 1) {
@@ -50,31 +50,71 @@
         to: move.path[i + 1],
         move,
         type: move.captures?.length ? "capture" : "quiet",
+        role: meta.role || "pv",
+        rank: meta.rank ?? 0,
       });
     }
     return segments;
+  }
+
+  function normalizeCandidateMove(item) {
+    return item?.move || item || null;
   }
 
   function buildArrowAnnotations(line = [], options = {}) {
     const limit = options.limit ?? 3;
     const arrows = [];
     line.slice(0, limit).forEach((move, index) => {
-      arrows.push(...movePathToSegments(move, `pv-${index}`));
+      arrows.push(...movePathToSegments(move, `pv-${index}`, { role: "pv", rank: index + 1 }));
     });
     return arrows;
   }
 
+  function buildCandidateArrowAnnotations(moves = [], options = {}) {
+    const limit = options.limit ?? 3;
+    const role = options.role || "candidate";
+    const arrows = [];
+    moves.slice(0, limit).forEach((item, index) => {
+      const move = normalizeCandidateMove(item);
+      if (!move) return;
+      const path = Array.isArray(move.path) && move.path.length > 1 ? move.path : [move.from, move.to];
+      if (path.length < 2) return;
+
+      arrows.push({
+        id: `${role}-${index}`,
+        from: path[0],
+        to: path[path.length - 1],
+        move,
+        type: move.captures?.length ? "capture" : "quiet",
+        role,
+        rank: index + 1,
+      });
+    });
+    return arrows;
+  }
+
+  function buildHeatmapAnnotations(heatmap = []) {
+    return heatmap.slice(0, 8).map((cell) => ({
+      square: `${String.fromCharCode(97 + cell.x)}${8 - cell.y}`,
+      value: cell.value,
+      label: cell.label,
+      kind: cell.kind,
+    }));
+  }
+
   function summarizeThreatAnnotations(analysis = {}) {
     const items = [];
-    if (analysis.opening?.name) {
-      items.push(`Abertura detectada: ${analysis.opening.name}`);
+    if (analysis.opening?.name) items.push(`Abertura detectada: ${analysis.opening.name}`);
+    if (analysis.theme?.name) items.push(`Tema sugerido: ${analysis.theme.name}`);
+    if (analysis.lastMoveReport?.headline) items.push(analysis.lastMoveReport.headline);
+
+    const heatmapSummary = CA.analysis.summarizeHeatmap(analysis.heatmap || []);
+    if (heatmapSummary?.items?.length) {
+      heatmapSummary.items.forEach((cell) => {
+        items.push(`${cell.square}: ${cell.label} (${cell.value})`);
+      });
     }
-    if (analysis.theme?.name) {
-      items.push(`Tema sugerido: ${analysis.theme.name}`);
-    }
-    if (analysis.lastMoveReport?.headline) {
-      items.push(analysis.lastMoveReport.headline);
-    }
+
     return items;
   }
 
@@ -83,5 +123,7 @@
   CA.analysis.factorSummary = factorSummary;
   CA.analysis.movePathToSegments = movePathToSegments;
   CA.analysis.buildArrowAnnotations = buildArrowAnnotations;
+  CA.analysis.buildCandidateArrowAnnotations = buildCandidateArrowAnnotations;
+  CA.analysis.buildHeatmapAnnotations = buildHeatmapAnnotations;
   CA.analysis.summarizeThreatAnnotations = summarizeThreatAnnotations;
 })(window);

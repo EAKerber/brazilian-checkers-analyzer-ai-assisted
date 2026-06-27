@@ -27,12 +27,25 @@
     return items.map((item) => `<li>${item}</li>`).join("");
   }
 
+  function renderHeatmapSummary(analysis) {
+    const summary = CA.analysis.summarizeHeatmap(analysis.heatmap || []);
+    if (!summary || !summary.items || !summary.items.length) return "<div class='meta'>Sem mapa de ameaças relevante.</div>";
+    return `
+      <div class="meta">${summary.label}</div>
+      <ul class="move-list">
+        ${summary.items.map((cell) => `<li>${cell.square}: ${cell.label} <span class="score">[${cell.value}]</span></li>`).join("")}
+      </ul>
+    `;
+  }
+
   function renderPanel(panelEl, state, selectedMoves) {
     if (!panelEl) return;
 
     const analysis = state.analysis || {};
     const factors = analysis.lastEvaluation?.factors || {};
+    const weightedFactors = analysis.lastEvaluation?.weightedFactors || {};
     const factorEntries = Object.entries(factors).map(([key, value]) => `<div class="meta">${key}: ${value}</div>`).join("");
+    const weightedEntries = Object.entries(weightedFactors).map(([key, value]) => `<div class="meta">${key} (ponderado): ${Math.round(value)}</div>`).join("");
 
     const positionExplanation = CA.analysis.explainEvaluation(analysis.lastEvaluation);
     const pv = CA.analysis.summarizePrincipalVariation(analysis.principalVariation || []);
@@ -61,6 +74,7 @@
         <div class="meta">Mobilidade: ${positionExplanation?.mobility ?? "—"}</div>
         <div class="factor-list">${renderFactorList(positionExplanation?.factors || [])}</div>
         ${factorEntries}
+        ${weightedEntries}
       </div>
 
       <div class="panel-section">
@@ -90,6 +104,7 @@
       <div class="panel-section">
         <h2>Avisos / Tensão</h2>
         <ul class="move-list">${renderBullets(threats, "Nenhum alerta")}</ul>
+        ${renderHeatmapSummary(analysis)}
       </div>
 
       <div class="panel-section">

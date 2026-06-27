@@ -23,8 +23,14 @@
     function computeAnalysis() {
       if (!CA.engine || !CA.engine.evaluatePosition || !CA.engine.findBestMove) return;
 
-      const evalResult = CA.engine.evaluatePosition(state.board, state.turn);
-      const searchResult = CA.engine.findBestMove(state.board, state.turn, state.analysis.depth || 2);
+      const opening = CA.data && CA.data.detectOpening ? CA.data.detectOpening(state.moveHistory || []) : null;
+      const theme = CA.data && CA.data.recommendThemeByOpening ? CA.data.recommendThemeByOpening(opening) : null;
+      state.analysis.opening = opening;
+      state.analysis.theme = theme;
+
+      const evalOptions = { theme, themeId: theme?.id || "balanced" };
+      const evalResult = CA.engine.evaluatePosition(state.board, state.turn, evalOptions);
+      const searchResult = CA.engine.findBestMove(state.board, state.turn, state.analysis.depth || 2, evalOptions);
 
       state.analysis.lastEvaluation = evalResult;
       state.analysis.bestMove = searchResult.bestMove;
@@ -37,18 +43,26 @@
       state.analysis.positionExplanation = CA.analysis.explainEvaluation(evalResult);
       state.analysis.variationSummary = CA.analysis.summarizePrincipalVariation(searchResult.line || []);
       state.analysis.alternativeSummary = CA.analysis.summarizeAlternatives(searchResult.topMoves || [], searchResult.bottomMoves || []);
+      state.analysis.heatmap = CA.analysis.buildThreatHeatmap(state.board, state.turn, evalOptions);
 
-      const opening = CA.data && CA.data.detectOpening ? CA.data.detectOpening(state.moveHistory || []) : null;
-      state.analysis.opening = opening;
-      state.analysis.theme = CA.data && CA.data.recommendThemeByOpening ? CA.data.recommendThemeByOpening(opening) : null;
-      state.analysis.arrowAnnotations = CA.analysis.buildArrowAnnotations(searchResult.line || [], { limit: 3 });
+      const pvArrows = CA.analysis.buildArrowAnnotations(searchResult.line || [], { limit: 3 });
+      const topArrows = CA.analysis.buildCandidateArrowAnnotations(searchResult.topMoves || [], { limit: 3, role: "top" });
+      const bottomArrows = CA.analysis.buildCandidateArrowAnnotations(searchResult.bottomMoves || [], { limit: 3, role: "bottom" });
+      state.analysis.arrowAnnotations = [].concat(pvArrows, topArrows, bottomArrows);
+      state.analysis.heatmapSummary = CA.analysis.summarizeHeatmap(state.analysis.heatmap || []);
 
       if (state.lastMove && state.lastMoveAnalysis && CA.engine.alphaBeta) {
         const rootSide = state.lastMoveSide;
         const searchDepth = Math.max(0, (state.lastMoveAnalysis.depth ?? state.analysis.depth ?? 2) - 1);
-        const candidate = CA.engine.alphaBeta(state.board, state.turn, searchDepth, -Infinity, Infinity, rootSide, {
-          transpositionTable: CA.engine.createTranspositionTable(1500),
-        });
+        const candidate = CA.engine.alphaBeta(
+          state.board,
+          state.turn,
+          searchDepth,
+          -Infinity,
+          Infinity,
+          rootSide,
+          { transpositionTable: CA.engine.createTranspositionTable(1500), theme, themeId: theme?.id || "balanced" }
+        );
 
         state.analysis.lastMoveReport = CA.analysis.buildMoveReport({
           playedMove: state.lastMove,
@@ -72,7 +86,9 @@
       recomputeSelectedMoves();
       renderBoard(boardEl, state, selectedMoves, handleSquareClick);
       renderPanel(panelEl, state, selectedMoves);
-      if (statusEl) statusEl.textContent = state.gameOver ? (state.draw ? "Empate." : `Vencedor: ${state.winner}`) : `Turno atual: ${state.turn}`;
+      if (statusEl) {
+        statusEl.textContent = state.gameOver ? (state.draw ? "Empate." : `Vencedor: ${state.winner}`) : `Turno atual: ${state.turn}`;
+      }
     }
 
     function handleSquareClick(x, y) {

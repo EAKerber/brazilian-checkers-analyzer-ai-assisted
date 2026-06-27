@@ -1,15 +1,16 @@
-# Checkers Analyzer — Iteration 7
+# Checkers Analyzer — Iteration 8
 
-Esta iteração amplia a camada de análise e adiciona suporte a aberturas, temas e marcações visuais simples sobre o tabuleiro.
+Esta iteração aprofunda a visualização analítica sem mexer no núcleo de regras já estabilizado.
 
 ## O que entrou
 
-- detecção de abertura por histórico de lances;
-- biblioteca de temas/estilos de jogo;
-- anotação visual de linhas sugeridas;
-- camada de seta/overlay sobre o tabuleiro;
-- preservação do carregamento por `file://`;
-- integração do histórico de lances com a análise.
+- mapa de ameaças por casa no tabuleiro;
+- heatmap visual sobre o grid;
+- setas separadas para variante principal e linhas candidatas;
+- avaliação sensível ao tema recomendado pela abertura;
+- expansão do livro de aberturas;
+- resumo de casas mais tensionadas no painel;
+- preservação do carregamento por `file://`.
 
 ## Estado atual
 
@@ -18,7 +19,7 @@ Esta iteração amplia a camada de análise e adiciona suporte a aberturas, tema
 - histórico de snapshots;
 - undo;
 - representação de lances;
-- estado com lastMove e moveHistory.
+- estado com `lastMove` e `moveHistory`.
 
 ### Regras
 - movimento simples;
@@ -29,7 +30,7 @@ Esta iteração amplia a camada de análise e adiciona suporte a aberturas, tema
 - término básico de partida.
 
 ### Engine
-- avaliação estática;
+- avaliação estática com pesos por tema;
 - ordenação de lances;
 - transposition table;
 - alpha-beta;
@@ -44,17 +45,18 @@ Esta iteração amplia a camada de análise e adiciona suporte a aberturas, tema
 - resumo de alternativas;
 - abertura detectada;
 - tema sugerido;
-- overlay de linhas.
+- overlay de linhas;
+- heatmap de ameaças.
 
 ## Próximo passo sugerido
 
-A próxima etapa mais útil é tornar a visualização mais analítica e completa:
-- destacar ameaças por casa;
-- mostrar melhor lance com mais contexto;
-- mostrar linhas candidatas no tabuleiro;
-- começar o banco de aberturas mais completo;
-- usar os temas como configuração real de pesos da avaliação.
+A próxima etapa mais útil é transformar o material analítico em modo treinador mais rico:
+- comparar melhor lance contra lance jogado com contexto visual;
+- destacar a cadeia de captura mais crítica;
+- mostrar por que o lance do usuário falhou;
+- expandir o livro de aberturas com mais padrões reais;
+- começar a guardar análises em formato exportável.
 
 ## Observação importante
 
-A interface já renderiza sem servidor local. O fluxo atual continua sendo compatível com abrir o HTML diretamente.
+A interface já renderiza sem servidor local. O fluxo atual continua compatível com abrir o HTML diretamente.

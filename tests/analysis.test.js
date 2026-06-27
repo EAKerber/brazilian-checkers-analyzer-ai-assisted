@@ -27,11 +27,17 @@
     if (!theme || theme.id !== "positional") throw new Error("theme library should return the requested theme");
   }
 
+  function testHeatmap() {
+    const heatmap = CA.analysis.buildThreatHeatmap(CA.board.createInitialBoard(), CA.constants.SIDES.WHITE, { themeId: "balanced" });
+    if (!Array.isArray(heatmap)) throw new Error("heatmap should be an array");
+  }
+
   function runAnalysisTests() {
     testExplainEvaluation();
     testClassifyQuality();
     testOpeningDetection();
     testThemeLibrary();
+    testHeatmap();
     return true;
   }
 

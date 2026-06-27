@@ -25,6 +25,34 @@
     return { files, ranks };
   }
 
+  function renderHeatmap(boardEl, heatmap = []) {
+    const layer = boardEl.querySelector(".heatmap-layer");
+    const grid = boardEl.querySelector(".board-grid");
+    if (!layer || !grid) return;
+
+    layer.innerHTML = "";
+    if (!heatmap || !heatmap.length) return;
+
+    const boardRect = grid.getBoundingClientRect();
+    if (!boardRect.width) return;
+
+    const cell = boardRect.width / BOARD_SIZE;
+
+    heatmap.forEach((item, index) => {
+      const el = document.createElement("div");
+      el.className = `heatmap-cell heatmap-${item.kind || "soft"} heatmap-${item.level || "low"}`;
+      el.style.left = `${item.x * cell}px`;
+      el.style.top = `${item.y * cell}px`;
+      el.style.width = `${cell}px`;
+      el.style.height = `${cell}px`;
+      el.style.opacity = String(Math.min(0.9, 0.15 + (item.value / 100) * 0.75));
+      el.dataset.square = `${coordToNotation([item.x, item.y])}`;
+      el.dataset.rank = String(index + 1);
+      el.title = `${item.label}: ${item.value}`;
+      layer.appendChild(el);
+    });
+  }
+
   function renderBoard(boardEl, state, selectedMoves, onSquareClick) {
     if (!boardEl) return;
     const { files, ranks } = makeLabels();
@@ -34,7 +62,10 @@
         <div class="board-corner"></div>
         <div class="board-files">${files}</div>
         <div class="board-ranks">${ranks}</div>
-        <div class="board-overlay"></div>
+        <div class="board-overlay">
+          <div class="heatmap-layer"></div>
+          <div class="arrow-layer"></div>
+        </div>
         <div class="board-grid"></div>
       </div>
     `;
@@ -57,7 +88,15 @@
         const isLastTo = lastTo === `${x},${y}`;
 
         cell.type = "button";
-        cell.className = ["cell", dark ? "dark" : "light", isSelected ? "selected" : "", isLegalTarget ? "target" : "", isLastFrom ? "last-from" : "", isLastTo ? "last-to" : "", piece ? `piece-${pieceSide(piece)}` : ""].filter(Boolean).join(" ");
+        cell.className = [
+          "cell",
+          dark ? "dark" : "light",
+          isSelected ? "selected" : "",
+          isLegalTarget ? "target" : "",
+          isLastFrom ? "last-from" : "",
+          isLastTo ? "last-to" : "",
+          piece ? `piece-${pieceSide(piece)}` : ""
+        ].filter(Boolean).join(" ");
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
         cell.setAttribute("aria-label", `${coordToNotation([x, y])}${piece ? ` ${pieceLabel(piece)}` : ""}`);
@@ -81,11 +120,15 @@
       }
     }
 
+    if (CA.ui.renderHeatmap) {
+      CA.ui.renderHeatmap(boardEl, state.analysis?.heatmap || []);
+    }
     if (CA.ui.renderArrows) {
       CA.ui.renderArrows(boardEl, state.analysis?.arrowAnnotations || []);
     }
   }
 
   CA.ui = CA.ui || {};
+  CA.ui.renderHeatmap = renderHeatmap;
   CA.ui.renderBoard = renderBoard;
 })(window);

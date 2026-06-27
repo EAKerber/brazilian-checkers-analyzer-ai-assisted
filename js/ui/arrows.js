@@ -10,7 +10,7 @@
   }
 
   function renderArrows(boardEl, arrows = []) {
-    const overlay = boardEl?.querySelector(".board-overlay");
+    const overlay = boardEl?.querySelector(".arrow-layer");
     if (!overlay) return;
     overlay.innerHTML = "";
 
@@ -28,7 +28,7 @@
       const angle = Math.atan2(dy, dx) * 180 / Math.PI;
 
       const line = document.createElement("div");
-      line.className = `arrow-segment arrow-${arrow.type || "quiet"}`;
+      line.className = `arrow-segment arrow-${arrow.type || "quiet"} arrow-role-${arrow.role || "pv"} arrow-rank-${arrow.rank || index + 1}`;
       line.style.left = `${from.x}px`;
       line.style.top = `${from.y}px`;
       line.style.width = `${length}px`;
