@@ -140,13 +140,13 @@
       onTogglePause: handleTogglePause,
     });
 
-    render();
     return { state, render };
   }
 
   function bootstrap() {
     if (typeof document === "undefined") return null;
-    return createApp();
+    const app=createApp();
+    const c=new CA.services.GameController(app); c.start(); return c;
   }
 
   global.CheckersAnalyzerApp = { createApp, bootstrap };
