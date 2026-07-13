@@ -1,0 +1,3682 @@
+@PCF
+VERSION=1
+ENCODING=UTF-8
+NEWLINE=LF
+@END
+
+@PROJECT
+NAME=Checkers Analyzer
+REVISION=iteration-9-proto
+@END
+
+@FILE
+PATH=ARCHITECTURE.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000001
+# ARCHITECTURE
+
+Layers:
+UI -> Trainer -> Analysis -> Engine -> Core
+
+Core: rules/history.
+Engine: search/evaluation.
+Analysis: explanations.
+Trainer: learning.
+UI: rendering.
+
+PCF_CONTENT_000001
+@END
+
+@FILE
+PATH=CHANGELOG.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000002
+# CHANGELOG
+
+## Initial
+- Added project control documentation.
+
+PCF_CONTENT_000002
+@END
+
+@FILE
+PATH=MANIFEST.json
+LANGUAGE=json
+@CONTENT PCF_CONTENT_000003
+{
+  "version": "iteration-8-threat-heatmaps-theme-weights",
+  "format": "classic-scripts",
+  "entry": "index.html",
+  "modules": [
+    "README.md",
+    "MANIFEST.json",
+    "index.html",
+    "css/style.css",
+    "js/app.js",
+    "js/core/constants.js",
+    "js/core/board.js",
+    "js/core/move.js",
+    "js/core/notation.js",
+    "js/core/state.js",
+    "js/rules/promotionRules.js",
+    "js/rules/captureRules.js",
+    "js/rules/moveGenerator.js",
+    "js/rules/victoryRules.js",
+    "js/rules/legality.js",
+    "js/rules/applyMove.js",
+    "js/engine/evaluation.js",
+    "js/engine/ordering.js",
+    "js/engine/transposition.js",
+    "js/engine/alphabeta.js",
+    "js/engine/minimax.js",
+    "js/data/openings.js",
+    "js/data/themes.js",
+    "js/analysis/annotations.js",
+    "js/analysis/heatmap.js",
+    "js/analysis/explain.js",
+    "js/analysis/variations.js",
+    "js/analysis/trainer.js",
+    "js/ui/arrows.js",
+    "js/ui/boardView.js",
+    "js/ui/panelView.js",
+    "js/ui/events.js",
+    "tests/samples.js",
+    "tests/rules.test.js",
+    "tests/engine.test.js",
+    "tests/analysis.test.js"
+  ],
+  "next_step": [
+    "mode treinador mais rico",
+    "comparação lance jogado vs melhor lance",
+    "explicações visuais mais detalhadas",
+    "exportação de análise"
+  ]
+}
+PCF_CONTENT_000003
+@END
+
+@FILE
+PATH=MANIFEST.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000004
+# MANIFEST
+
+MANIFEST.md
+
+
+
+Version: 1.0
+
+Status: Active
+
+Priority: Highest
+
+
+
+\---
+
+
+
+\# PURPOSE
+
+
+
+This document is the mandatory entry point for every future iteration of this project.
+
+
+
+Every AI agent, regardless of model or version, MUST read this file before reading any source code.
+
+
+
+This file defines the protocol for interacting with the repository.
+
+
+
+It is \*\*not\*\* a description of the project.
+
+
+
+It is the execution protocol.
+
+
+
+\---
+
+
+
+\# DOCUMENT HIERARCHY
+
+
+
+When multiple documents contain overlapping information, use the following precedence:
+
+
+
+1\. MANIFEST.md
+
+2\. PROJECT\_GUIDE.md
+
+3\. ARCHITECTURE.md
+
+4\. TODO.md
+
+5\. CHANGELOG.md
+
+6\. README.md
+
+7\. Source Code Comments
+
+
+
+Higher-priority documents override lower-priority ones.
+
+
+
+\---
+
+
+
+\# PROJECT PHILOSOPHY
+
+
+
+This repository is intended to evolve over many incremental iterations.
+
+
+
+The primary goal is continuity.
+
+
+
+A successful iteration is one that improves the project while preserving compatibility with previous work.
+
+
+
+Avoid disruptive changes.
+
+
+
+Prefer additive development.
+
+
+
+\---
+
+
+
+\# EXECUTION PROTOCOL
+
+
+
+Every iteration MUST follow this sequence.
+
+
+
+\## Step 1
+
+
+
+Read every control document completely.
+
+
+
+Mandatory order:
+
+
+
+\* MANIFEST.md
+
+\* PROJECT\_GUIDE.md
+
+\* ARCHITECTURE.md
+
+\* TODO.md
+
+\* CHANGELOG.md
+
+
+
+Only after reading those documents may the source code be inspected.
+
+
+
+\---
+
+
+
+\## Step 2
+
+
+
+Understand the current development phase.
+
+
+
+Do not start implementing features before identifying:
+
+
+
+\* Current milestone
+
+\* Current priorities
+
+\* Existing architecture
+
+\* Current limitations
+
+
+
+\---
+
+
+
+\## Step 3
+
+
+
+Inspect the existing implementation.
+
+
+
+The implementation always has priority over assumptions.
+
+
+
+Never assume a module exists.
+
+
+
+Never assume a feature is complete.
+
+
+
+Confirm by reading the code.
+
+
+
+\---
+
+
+
+\## Step 4
+
+
+
+Select ONE coherent milestone.
+
+
+
+Do not attempt to complete multiple unrelated milestones in a single iteration.
+
+
+
+Large iterations are acceptable only if they remain internally coherent.
+
+
+
+Example:
+
+
+
+Good:
+
+
+
+\* Engine improvements
+
+\* Engine integration
+
+\* Engine documentation
+
+
+
+Bad:
+
+
+
+\* Engine
+
+\* CSS redesign
+
+\* Save system
+
+\* Audio
+
+\* AI trainer
+
+
+
+\---
+
+
+
+\## Step 5
+
+
+
+Implement incrementally.
+
+
+
+Prefer:
+
+
+
+Create new module
+
+
+
+↓
+
+
+
+Integrate
+
+
+
+↓
+
+
+
+Test
+
+
+
+↓
+
+
+
+Document
+
+
+
+Instead of:
+
+
+
+Rewrite
+
+
+
+↓
+
+
+
+Replace
+
+
+
+↓
+
+
+
+Refactor entire subsystem
+
+
+
+\---
+
+
+
+\## Step 6
+
+
+
+Update documentation.
+
+
+
+Every iteration MUST update:
+
+
+
+\* CHANGELOG.md
+
+\* TODO.md
+
+\* PROJECT\_GUIDE.md (when necessary)
+
+\* README.md (when user-visible behavior changes)
+
+
+
+Documentation is considered part of the implementation.
+
+
+
+\---
+
+
+
+\## Step 7
+
+
+
+Define the next milestone.
+
+
+
+Every iteration should leave the project in a state where the next AI can continue immediately.
+
+
+
+Always end the iteration by documenting:
+
+
+
+\* What remains unfinished
+
+\* Recommended next milestone
+
+\* Integration points
+
+\* Known limitations
+
+
+
+\---
+
+
+
+\# NON-NEGOTIABLE RULES
+
+
+
+Never rewrite the project.
+
+
+
+Never replace large modules unless explicitly requested.
+
+
+
+Never delete working functionality.
+
+
+
+Never reduce modularity.
+
+
+
+Never merge unrelated modules into a single file.
+
+
+
+Never introduce external dependencies unless explicitly requested.
+
+
+
+Never require npm.
+
+
+
+Never require a backend.
+
+
+
+Never require a build system.
+
+
+
+The application must remain executable by opening index.html directly.
+
+
+
+\---
+
+
+
+\# MODULARITY RULES
+
+
+
+Each module should have a single responsibility.
+
+
+
+Prefer creating new files over expanding unrelated ones.
+
+
+
+When a module becomes difficult to understand, split it instead of rewriting it.
+
+
+
+Avoid circular dependencies.
+
+
+
+Prefer dependency direction:
+
+
+
+UI
+
+
+
+↓
+
+
+
+Analysis
+
+
+
+↓
+
+
+
+Engine
+
+
+
+↓
+
+
+
+Core
+
+
+
+Never invert this dependency chain.
+
+
+
+\---
+
+
+
+\# SOURCE CODE PRINCIPLES
+
+
+
+Readable code is preferred over clever code.
+
+
+
+Explicit logic is preferred over implicit behavior.
+
+
+
+Small functions are preferred over long functions.
+
+
+
+Avoid hidden side effects.
+
+
+
+Keep responsibilities localized.
+
+
+
+Document public APIs.
+
+
+
+\---
+
+
+
+\# ITERATION PRINCIPLES
+
+
+
+An iteration should always produce measurable progress.
+
+
+
+Acceptable outcomes include:
+
+
+
+\* New functionality
+
+\* Better architecture
+
+\* Better documentation
+
+\* Better integration
+
+\* Better testing
+
+\* Better usability
+
+
+
+An iteration should never leave the repository in a less understandable state.
+
+
+
+\---
+
+
+
+\# LONG-TERM OBJECTIVE
+
+
+
+The project is expected to evolve through many iterations.
+
+
+
+Every change should make future iterations easier.
+
+
+
+Do not optimize only for the current task.
+
+
+
+Optimize for the next 50 iterations.
+
+
+
+\---
+
+
+
+\# SUCCESS CRITERIA
+
+
+
+Every future AI should be capable of understanding:
+
+
+
+\* What the project is.
+
+\* How it is organized.
+
+\* What has already been implemented.
+
+\* What should be implemented next.
+
+
+
+without relying on previous conversations.
+
+
+
+If this condition is not satisfied, improve the documentation before expanding the codebase.
+
+
+
+\---
+
+
+
+\# FINAL PRINCIPLE
+
+
+
+When faced with a trade-off between:
+
+
+
+A stronger implementation
+
+
+
+or
+
+
+
+A more maintainable implementation
+
+
+
+choose maintainability.
+
+
+
+When faced with a trade-off between:
+
+
+
+A more complex implementation
+
+
+
+or
+
+
+
+A more understandable implementation
+
+
+
+choose understandability.
+
+
+
+The repository is intended to be developed collaboratively by many future AI iterations.
+
+
+
+Continuity is the highest priority.
+
+
+
+
+PCF_CONTENT_000004
+@END
+
+@FILE
+PATH=PROJECT_GUIDE.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000005
+# PROJECT_GUIDE.md
+
+Version: 2.0  
+Status: Living Document
+
+## Vision
+
+Build the most complete educational **Brazilian Checkers Analyzer** possible using only HTML, CSS and Vanilla JavaScript.
+
+The goal is **not** simply to create a playable game.
+
+The goal is to create an analysis environment comparable in philosophy to Chess.com and Lichess analysis boards, adapted for Brazilian Checkers, where the engine exists to **teach** the player.
+
+Core priorities:
+
+1. User understanding.
+2. Explainability.
+3. Stable modular architecture.
+4. Incremental evolution.
+5. Engine strength.
+
+## Product Goals
+
+The finished application should allow:
+
+- Complete Brazilian Checkers rules (8x8).
+- Human vs Engine.
+- Human vs Human.
+- Engine vs Engine.
+- Pause engine.
+- Take control of either side.
+- Undo / Redo.
+- Move history.
+- Flip board.
+- Adjustable difficulty.
+- Opening recognition.
+- Strategic profiles.
+- Threat map.
+- Heat maps.
+- Best and worst moves.
+- Principal variation.
+- Interactive trainer.
+- Visual comparison between played move and best move.
+- Educational explanations.
+
+## Development Philosophy
+
+The project evolves through **small additive iterations**.
+
+Never rewrite large portions.
+
+Always:
+
+- Add.
+- Integrate.
+- Validate.
+- Document.
+
+## Architecture
+
+Preferred layers:
+
+Core
+↓
+Engine
+↓
+Analysis
+↓
+Trainer
+↓
+UI
+
+Dependencies must always flow downward.
+
+## Current Development Phase
+
+Phase A – Foundation Stabilization
+
+Current priorities:
+
+- Stable rendering
+- Fully functional gameplay
+- Robust move generation
+- AI integration
+- Undo/Redo
+- Difficulty levels
+- Board orientation
+- Interaction fixes
+
+Exit criterion:
+
+The game must be fully playable without analysis features.
+
+## Phase Roadmap
+
+### Phase A
+Foundation.
+
+### Phase B
+UX.
+
+### Phase C
+Engine improvements.
+
+### Phase D
+Educational analysis.
+
+### Phase E
+Product polish.
+
+## Engine Roadmap
+
+- Alpha-Beta
+- Iterative Deepening
+- Transposition Table
+- Move Ordering
+- Killer Moves
+- History Heuristic
+- Quiescence Search
+- Time Management
+
+Performance is important but must never reduce explainability.
+
+## Analysis Roadmap
+
+The analyzer should explain:
+
+- Why a move is good.
+- Why another move is bad.
+- Tactical opportunities.
+- Strategic plans.
+- Material changes.
+- Promotion races.
+- Mobility.
+- Tempo.
+- Threats.
+
+## Strategic Profiles
+
+Instead of memorized openings, evaluation should support profiles:
+
+- Balanced
+- Aggressive
+- Positional
+- Promotion
+- Material
+- Mobility
+- Center Control
+
+Profiles modify evaluation weights.
+
+## Architecture Decision Records
+
+Important design decisions must be recorded inside this document.
+
+Each record:
+
+Decision:
+Reason:
+Trade-offs:
+Status:
+
+## Completion Tracking
+
+Current estimate:
+
+Architecture: 85%
+Rules: 80%
+Interface: 55%
+Engine: 45%
+AI: 30%
+Analysis: 35%
+Trainer: 20%
+UX: 20%
+
+Overall:
+≈32%
+
+Update after every iteration.
+
+## Iteration Requirements
+
+Every iteration must:
+
+- Preserve compatibility.
+- Update documentation.
+- Register completed work.
+- Register known issues.
+- Register next milestone.
+
+## Final Principle
+
+Optimize for the next fifty iterations rather than the next one.
+
+PCF_CONTENT_000005
+@END
+
+@FILE
+PATH=README.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000006
+# Checkers Analyzer — Iteration 8
+
+Esta iteração aprofunda a visualização analítica sem mexer no núcleo de regras já estabilizado.
+
+## O que entrou
+
+- mapa de ameaças por casa no tabuleiro;
+- heatmap visual sobre o grid;
+- setas separadas para variante principal e linhas candidatas;
+- avaliação sensível ao tema recomendado pela abertura;
+- expansão do livro de aberturas;
+- resumo de casas mais tensionadas no painel;
+- preservação do carregamento por `file://`.
+
+## Estado atual
+
+### Núcleo
+- criação do tabuleiro;
+- histórico de snapshots;
+- undo;
+- representação de lances;
+- estado com `lastMove` e `moveHistory`.
+
+### Regras
+- movimento simples;
+- captura obrigatória;
+- múltiplas capturas;
+- promoção;
+- validação;
+- término básico de partida.
+
+### Engine
+- avaliação estática com pesos por tema;
+- ordenação de lances;
+- transposition table;
+- alpha-beta;
+- minimax;
+- melhor/piores lances.
+
+### Análise
+- leitura da posição;
+- explicação do lance;
+- classificação de qualidade;
+- variante principal;
+- resumo de alternativas;
+- abertura detectada;
+- tema sugerido;
+- overlay de linhas;
+- heatmap de ameaças.
+
+## Próximo passo sugerido
+
+A próxima etapa mais útil é transformar o material analítico em modo treinador mais rico:
+- comparar melhor lance contra lance jogado com contexto visual;
+- destacar a cadeia de captura mais crítica;
+- mostrar por que o lance do usuário falhou;
+- expandir o livro de aberturas com mais padrões reais;
+- começar a guardar análises em formato exportável.
+
+## Observação importante
+
+A interface já renderiza sem servidor local. O fluxo atual continua compatível com abrir o HTML diretamente.
+
+PCF_CONTENT_000006
+@END
+
+@FILE
+PATH=TODO.md
+LANGUAGE=markdown
+@CONTENT PCF_CONTENT_000007
+# TODO
+
+## P0
+- Gameplay
+- AI
+- Undo/Redo
+- Flip
+
+## P1
+- Threat map
+- Comparison board
+- Trainer
+
+PCF_CONTENT_000007
+@END
+
+@FILE
+PATH=css/style.css
+LANGUAGE=css
+@CONTENT PCF_CONTENT_000008
+:root {
+  color-scheme: dark;
+  --bg: #101317;
+  --panel: #1a1f27;
+  --text: #e8edf4;
+  --muted: #9da7b6;
+  --line: #2a3240;
+  --light: #e8d5b7;
+  --dark: #7b4f2b;
+  --select: #5d7cff;
+  --target: #53c28b;
+  --arrow: rgba(90, 188, 255, 0.8);
+  --heat-soft: rgba(91, 167, 255, 0.18);
+  --heat-warning: rgba(255, 196, 61, 0.32);
+  --heat-critical: rgba(255, 92, 92, 0.42);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.header p { margin: 6px 0 0; color: var(--muted); }
+
+.status-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-width: 180px;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+button:hover { filter: brightness(1.08); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 640px) minmax(280px, 360px);
+  gap: 20px;
+  align-items: start;
+}
+
+.board-shell {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.board-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: 28px 1fr;
+  gap: 0;
+  width: min(100%, 640px);
+}
+
+.board-corner {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.board-files {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: lowercase;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.board-ranks {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  align-items: center;
+  padding-right: 6px;
+}
+
+.board-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-overlay {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.heatmap-layer,
+.arrow-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heatmap-layer { z-index: 1; }
+.arrow-layer { z-index: 2; }
+
+.heatmap-cell {
+  position: absolute;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-sizing: border-box;
+}
+
+.heatmap-soft { background: var(--heat-soft); }
+.heatmap-warning { background: var(--heat-warning); }
+.heatmap-critical { background: var(--heat-critical); }
+
+.heatmap-high { outline: 1px solid rgba(255,255,255,0.2); }
+.heatmap-medium { outline: 1px solid rgba(255,255,255,0.12); }
+.heatmap-low { outline: 1px solid rgba(255,255,255,0.08); }
+
+.board-grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.cell.light { background: var(--light); }
+.cell.dark { background: var(--dark); }
+.cell.selected { outline: 4px solid var(--select); outline-offset: -4px; }
+.cell.target { box-shadow: inset 0 0 0 4px rgba(83, 194, 139, 0.75); }
+.cell.last-from { box-shadow: inset 0 0 0 3px rgba(93, 124, 255, 0.65); }
+.cell.last-to { box-shadow: inset 0 0 0 3px rgba(83, 194, 139, 0.85); }
+
+.piece {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #dedede 55%, #b7b7b7 100%);
+  border: 2px solid rgba(0,0,0,0.2);
+  z-index: 3;
+}
+
+.piece-black .piece {
+  background: radial-gradient(circle at 30% 30%, #565656, #191919 62%, #050505 100%);
+  color: #f2f2f2;
+}
+
+.target-dot {
+  position: absolute;
+  bottom: 3px;
+  right: 6px;
+  color: rgba(0,0,0,0.55);
+  font-size: 24px;
+  z-index: 4;
+}
+
+.arrow-segment {
+  position: absolute;
+  height: 4px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--arrow), rgba(90, 188, 255, 0.25));
+  border-radius: 999px;
+  opacity: 0.85;
+  z-index: 6;
+}
+
+.arrow-segment.arrow-capture { background: linear-gradient(90deg, rgba(255, 90, 90, 0.9), rgba(255, 90, 90, 0.2)); }
+.arrow-segment.arrow-quiet { background: linear-gradient(90deg, rgba(90, 188, 255, 0.9), rgba(90, 188, 255, 0.2)); }
+.arrow-segment.arrow-role-pv { opacity: 0.95; }
+.arrow-segment.arrow-role-candidate { opacity: 0.7; }
+.arrow-segment.arrow-role-top { opacity: 0.8; }
+.arrow-segment.arrow-role-bottom { opacity: 0.45; }
+
+.arrow-tip {
+  position: absolute;
+  right: -2px;
+  top: -14px;
+  font-size: 16px;
+  color: inherit;
+  transform: rotate(0deg);
+}
+
+.panel {
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  min-height: 220px;
+}
+
+.panel-section + .panel-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.meta, .status {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.move-list {
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+
+.move-list li + li { margin-top: 6px; }
+
+.factor-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.factor {
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+}
+.factor.positive { border-left: 3px solid rgba(83,194,139,0.8); }
+.factor.negative { border-left: 3px solid rgba(255,90,90,0.8); }
+
+.subsection + .subsection { margin-top: 12px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+PCF_CONTENT_000008
+@END
+
+@FILE
+PATH=index.html
+LANGUAGE=html
+@CONTENT PCF_CONTENT_000009
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkers Analyzer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1>Checkers Analyzer</h1>
+        <p>Damas brasileiras 8x8 — base modular jogável.</p>
+      </div>
+      <div id="status" class="status-pill"></div>
+    </header>
+
+    <section class="toolbar">
+      <button id="newGame" type="button">Nova partida</button>
+      <button id="undo" type="button">Desfazer</button>
+      <button id="pauseAI" type="button">Pausar IA</button>
+    </section>
+
+    <section class="layout" id="app-root">
+      <div class="board-shell">
+        <div id="board"></div>
+      </div>
+      <aside id="panel" class="panel"></aside>
+    </section>
+  </main>
+
+  <script src="js/core/constants.js"></script>
+  <script src="js/core/board.js"></script>
+  <script src="js/core/move.js"></script>
+  <script src="js/core/notation.js"></script>
+  <script src="js/core/state.js"></script>
+
+  <script src="js/rules/promotionRules.js"></script>
+  <script src="js/rules/captureRules.js"></script>
+  <script src="js/rules/moveGenerator.js"></script>
+  <script src="js/rules/victoryRules.js"></script>
+  <script src="js/rules/legality.js"></script>
+  <script src="js/rules/applyMove.js"></script>
+
+  <script src="js/engine/evaluation.js"></script>
+  <script src="js/engine/ordering.js"></script>
+  <script src="js/engine/transposition.js"></script>
+  <script src="js/engine/alphabeta.js"></script>
+  <script src="js/engine/minimax.js"></script>
+
+  <script src="js/data/openings.js"></script>
+  <script src="js/data/themes.js"></script>
+
+  <script src="js/analysis/annotations.js"></script>
+  <script src="js/analysis/heatmap.js"></script>
+  <script src="js/analysis/explain.js"></script>
+  <script src="js/analysis/variations.js"></script>
+  <script src="js/analysis/trainer.js"></script>
+
+  <script src="js/ui/arrows.js"></script>
+  <script src="js/ui/boardView.js"></script>
+  <script src="js/ui/panelView.js"></script>
+  <script src="js/ui/events.js"></script>
+
+  <script src="tests/samples.js"></script>
+  <script src="tests/rules.test.js"></script>
+  <script src="tests/engine.test.js"></script>
+  <script src="tests/analysis.test.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+PCF_CONTENT_000009
+@END
+
+@FILE
+PATH=js/analysis/annotations.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000010
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+
+  function normalizeDelta(delta) {
+    return Math.max(0, Number.isFinite(delta) ? delta : 0);
+  }
+
+  function classifyMoveQuality(deltaToBest) {
+    const delta = normalizeDelta(deltaToBest);
+    if (delta <= 15) return { label: "Excelente", className: "quality-excellent", emoji: "★", description: "praticamente a melhor continuação" };
+    if (delta <= 45) return { label: "Boa", className: "quality-good", emoji: "✓", description: "ainda dentro de uma faixa muito forte" };
+    if (delta <= 100) return { label: "Imprecisão", className: "quality-inaccuracy", emoji: "!", description: "perdeu parte da vantagem da posição" };
+    if (delta <= 200) return { label: "Erro", className: "quality-blunder", emoji: "×", description: "deu uma melhora significativa ao oponente" };
+    return { label: "Erro Grave", className: "quality-catastrophe", emoji: "☠", description: "a posição piorou muito" };
+  }
+
+  function factorDirection(value) {
+    if (value > 0) return "favorece as brancas";
+    if (value < 0) return "favorece as pretas";
+    return "neutro";
+  }
+
+  function factorLabel(key) {
+    const labels = {
+      material: "material",
+      mobility: "mobilidade",
+      center: "controle do centro",
+      promotionThreat: "ameaça de promoção",
+      safety: "segurança",
+    };
+    return labels[key] || key;
+  }
+
+  function factorSummary(factors = {}) {
+    return Object.entries(factors).map(([key, value]) => ({
+      key,
+      label: factorLabel(key),
+      value,
+      direction: factorDirection(value),
+    }));
+  }
+
+  function movePathToSegments(move, idPrefix = "move", meta = {}) {
+    if (!move || !Array.isArray(move.path) || move.path.length < 2) return [];
+    const segments = [];
+    for (let i = 0; i < move.path.length - 1; i += 1) {
+      segments.push({
+        id: `${idPrefix}-${i}`,
+        from: move.path[i],
+        to: move.path[i + 1],
+        move,
+        type: move.captures?.length ? "capture" : "quiet",
+        role: meta.role || "pv",
+        rank: meta.rank ?? 0,
+      });
+    }
+    return segments;
+  }
+
+  function normalizeCandidateMove(item) {
+    return item?.move || item || null;
+  }
+
+  function buildArrowAnnotations(line = [], options = {}) {
+    const limit = options.limit ?? 3;
+    const arrows = [];
+    line.slice(0, limit).forEach((move, index) => {
+      arrows.push(...movePathToSegments(move, `pv-${index}`, { role: "pv", rank: index + 1 }));
+    });
+    return arrows;
+  }
+
+  function buildCandidateArrowAnnotations(moves = [], options = {}) {
+    const limit = options.limit ?? 3;
+    const role = options.role || "candidate";
+    const arrows = [];
+    moves.slice(0, limit).forEach((item, index) => {
+      const move = normalizeCandidateMove(item);
+      if (!move) return;
+      const path = Array.isArray(move.path) && move.path.length > 1 ? move.path : [move.from, move.to];
+      if (path.length < 2) return;
+
+      arrows.push({
+        id: `${role}-${index}`,
+        from: path[0],
+        to: path[path.length - 1],
+        move,
+        type: move.captures?.length ? "capture" : "quiet",
+        role,
+        rank: index + 1,
+      });
+    });
+    return arrows;
+  }
+
+  function buildHeatmapAnnotations(heatmap = []) {
+    return heatmap.slice(0, 8).map((cell) => ({
+      square: `${String.fromCharCode(97 + cell.x)}${8 - cell.y}`,
+      value: cell.value,
+      label: cell.label,
+      kind: cell.kind,
+    }));
+  }
+
+  function summarizeThreatAnnotations(analysis = {}) {
+    const items = [];
+    if (analysis.opening?.name) items.push(`Abertura detectada: ${analysis.opening.name}`);
+    if (analysis.theme?.name) items.push(`Tema sugerido: ${analysis.theme.name}`);
+    if (analysis.lastMoveReport?.headline) items.push(analysis.lastMoveReport.headline);
+
+    const heatmapSummary = CA.analysis.summarizeHeatmap(analysis.heatmap || []);
+    if (heatmapSummary?.items?.length) {
+      heatmapSummary.items.forEach((cell) => {
+        items.push(`${cell.square}: ${cell.label} (${cell.value})`);
+      });
+    }
+
+    return items;
+  }
+
+  CA.analysis = CA.analysis || {};
+  CA.analysis.classifyMoveQuality = classifyMoveQuality;
+  CA.analysis.factorSummary = factorSummary;
+  CA.analysis.movePathToSegments = movePathToSegments;
+  CA.analysis.buildArrowAnnotations = buildArrowAnnotations;
+  CA.analysis.buildCandidateArrowAnnotations = buildCandidateArrowAnnotations;
+  CA.analysis.buildHeatmapAnnotations = buildHeatmapAnnotations;
+  CA.analysis.summarizeThreatAnnotations = summarizeThreatAnnotations;
+})(window);
+
+PCF_CONTENT_000010
+@END
+
+@FILE
+PATH=js/analysis/explain.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000011
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+
+  function explainEvaluation(evaluation) {
+    if (!evaluation) {
+      return {
+        title: "Análise indisponível",
+        summary: "Sem dados de avaliação.",
+        factors: [],
+      };
+    }
+
+    const factors = CA.analysis.factorSummary(evaluation.factors || {});
+    const summary = evaluation.summary || "equilibrada";
+
+    const narrative = factors.map((factor) => {
+      const sign = factor.value > 0 ? "+" : factor.value < 0 ? "−" : "±";
+      return `${sign} ${factor.label}: ${Math.abs(factor.value)} (${factor.direction})`;
+    });
+
+    return {
+      title: "Leitura da posição",
+      summary,
+      score: evaluation.score,
+      mobility: evaluation.mobility,
+      factors,
+      narrative,
+    };
+  }
+
+  function explainMoveReport(report) {
+    if (!report) {
+      return {
+        headline: "Nenhum lance recente",
+        body: "Jogue uma posição para receber uma explicação.",
+      };
+    }
+
+    const best = report.bestMoveNotation || "—";
+    const played = report.playedMoveNotation || "—";
+    const quality = report.quality?.label || "—";
+    const delta = Number.isFinite(report.deltaToBest) ? report.deltaToBest : null;
+
+    const reasons = [];
+    if (report.playedCaptureCount > 0) reasons.push(`fez ${report.playedCaptureCount} captura(s)`);
+    if (report.playedPromotion) reasons.push("criou promoção");
+    if (report.bestMoveNotation && report.bestMoveNotation !== played) reasons.push(`havia uma alternativa melhor: ${best}`);
+    if (delta !== null) reasons.push(`diferença para o melhor lance: ${delta}`);
+
+    return {
+      headline: `Lance classificado como ${quality}`,
+      body: reasons.length ? reasons.join(" • ") : "Sem detalhes adicionais.",
+    };
+  }
+
+  CA.analysis = CA.analysis || {};
+  CA.analysis.explainEvaluation = explainEvaluation;
+  CA.analysis.explainMoveReport = explainMoveReport;
+})(window);
+
+PCF_CONTENT_000011
+@END
+
+@FILE
+PATH=js/analysis/heatmap.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000012
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { SIDES, PIECES } = CA.constants;
+
+  function oppositeSide(side) {
+    return side === SIDES.WHITE ? SIDES.BLACK : SIDES.WHITE;
+  }
+
+  function key(x, y) {
+    return `${x},${y}`;
+  }
+
+  function classifyIntensity(value) {
+    if (value >= 8) return "high";
+    if (value >= 4) return "medium";
+    if (value >= 1) return "low";
+    return "none";
+  }
+
+  function buildThreatHeatmap(board, side, options = {}) {
+    const opponent = oppositeSide(side);
+    const legalMoves = CA.moveGenerator.generateLegalMoves(board, opponent, options);
+    const squareScores = new Map();
+
+    for (const move of legalMoves) {
+      const landingWeight = 1 + (move.captures?.length || 0) * 2 + (move.promotion ? 2 : 0);
+      const targetKey = key(move.to[0], move.to[1]);
+      squareScores.set(targetKey, (squareScores.get(targetKey) || 0) + landingWeight);
+
+      if (Array.isArray(move.path)) {
+        for (let i = 0; i < move.path.length - 1; i += 1) {
+          const [sx, sy] = move.path[i];
+          const segmentKey = key(sx, sy);
+          squareScores.set(segmentKey, Math.max(squareScores.get(segmentKey) || 0, 0.5));
+        }
+      }
+
+      for (const [cx, cy] of move.captures || []) {
+        const capturedPiece = board[cy]?.[cx] || PIECES.EMPTY;
+        const captureWeight = Math.abs(capturedPiece) === PIECES.WHITE_KING ? 3 : 2;
+        squareScores.set(key(cx, cy), (squareScores.get(key(cx, cy)) || 0) + captureWeight);
+      }
+    }
+
+    const maxValue = Math.max(1, ...squareScores.values());
+    const heatmap = [];
+
+    for (let y = 0; y < board.length; y += 1) {
+      for (let x = 0; x < board[y].length; x += 1) {
+        const raw = squareScores.get(key(x, y)) || 0;
+        if (!raw) continue;
+        const normalized = Math.round((raw / maxValue) * 100);
+        heatmap.push({
+          x,
+          y,
+          value: normalized,
+          raw,
+          level: classifyIntensity(raw),
+          kind: normalized >= 70 ? "critical" : normalized >= 35 ? "warning" : "soft",
+          label: normalized >= 70 ? "ameaça crítica" : normalized >= 35 ? "ameaça relevante" : "pressão leve",
+        });
+      }
+    }
+
+    heatmap.sort((a, b) => b.value - a.value || a.y - b.y || a.x - b.x);
+    return heatmap;
+  }
+
+  function buildLineHeatmap(line = [], options = {}) {
+    const limit = options.limit ?? line.length;
+    const heatmap = [];
+    line.slice(0, limit).forEach((move, index) => {
+      const path = Array.isArray(move.path) && move.path.length > 1 ? move.path : [move.from, move.to];
+      const intensity = Math.max(20, 100 - index * 18);
+      path.forEach(([x, y], pathIndex) => {
+        heatmap.push({
+          x,
+          y,
+          value: Math.max(20, intensity - pathIndex * 12),
+          raw: intensity,
+          level: index === 0 ? "high" : index === 1 ? "medium" : "low",
+          kind: move.captures?.length ? "capture-line" : "quiet-line",
+          label: pathIndex === 0 ? "linha principal" : "continuação",
+        });
+      });
+    });
+    return heatmap;
+  }
+
+  function summarizeHeatmap(heatmap = []) {
+    if (!heatmap.length) {
+      return {
+        label: "Sem ameaças destacadas",
+        items: [],
+      };
+    }
+
+    const items = heatmap.slice(0, 6).map((cell) => ({
+      square: `${String.fromCharCode(97 + cell.x)}${8 - cell.y}`,
+      value: cell.value,
+      label: cell.label,
+    }));
+
+    return {
+      label: "Casas mais tensionadas",
+      items,
+    };
+  }
+
+  CA.analysis = CA.analysis || {};
+  CA.analysis.buildThreatHeatmap = buildThreatHeatmap;
+  CA.analysis.buildLineHeatmap = buildLineHeatmap;
+  CA.analysis.summarizeHeatmap = summarizeHeatmap;
+})(window);
+
+PCF_CONTENT_000012
+@END
+
+@FILE
+PATH=js/analysis/trainer.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000013
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { moveToNotation } = CA.notation;
+
+  function buildMoveReport({
+    playedMove = null,
+    playedScore = null,
+    bestMove = null,
+    bestScore = null,
+    depth = null,
+    evaluation = null,
+  } = {}) {
+    if (!playedMove || !bestMove || !Number.isFinite(playedScore) || !Number.isFinite(bestScore)) {
+      return null;
+    }
+
+    const deltaToBest = bestScore - playedScore;
+    const quality = CA.analysis.classifyMoveQuality(deltaToBest);
+
+    const report = {
+      depth,
+      quality,
+      deltaToBest,
+      playedMoveNotation: moveToNotation(playedMove),
+      bestMoveNotation: moveToNotation(bestMove),
+      playedCaptureCount: playedMove.captures?.length || 0,
+      playedPromotion: Boolean(playedMove.promotion),
+      bestCaptureCount: bestMove.captures?.length || 0,
+      bestPromotion: Boolean(bestMove.promotion),
+      evaluationScore: evaluation?.score ?? null,
+      factors: evaluation?.factors || {},
+    };
+
+    report.headline = `Seu lance foi ${quality.label}`;
+    const reasons = [];
+
+    if (report.playedCaptureCount > 0) reasons.push(`capturou ${report.playedCaptureCount} peça(s)`);
+    if (report.playedPromotion) reasons.push("chegou a uma promoção");
+    if (report.bestMoveNotation !== report.playedMoveNotation) reasons.push(`a engine preferia ${report.bestMoveNotation}`);
+
+    if (deltaToBest <= 15) reasons.push("a diferença para o melhor lance é mínima");
+    else if (deltaToBest <= 45) reasons.push("o custo estratégico ainda é pequeno");
+    else if (deltaToBest <= 100) reasons.push("há uma perda perceptível de valor");
+    else reasons.push("a posição piorou bastante em relação ao melhor lance");
+
+    report.reasons = reasons;
+    return report;
+  }
+
+  CA.analysis = CA.analysis || {};
+  CA.analysis.buildMoveReport = buildMoveReport;
+})(window);
+
+PCF_CONTENT_000013
+@END
+
+@FILE
+PATH=js/analysis/variations.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000014
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { moveToNotation } = CA.notation;
+
+  function summarizePrincipalVariation(line = []) {
+    if (!line.length) {
+      return {
+        label: "Variante principal indisponível",
+        notation: "—",
+        moves: [],
+      };
+    }
+
+    const moves = line.map((move, index) => ({
+      index: index + 1,
+      move,
+      notation: moveToNotation(move),
+      captures: move.captures?.length || 0,
+      promotion: Boolean(move.promotion),
+    }));
+
+    return {
+      label: "Variante principal",
+      notation: moves.map((item) => item.notation).join(" → "),
+      moves,
+    };
+  }
+
+  function summarizeAlternatives(topMoves = [], bottomMoves = []) {
+    return {
+      top: topMoves.map((item) => ({
+        notation: item.notation || moveToNotation(item.move || item),
+        score: item.score,
+        delta: item.deltaToBest,
+      })),
+      bottom: bottomMoves.map((item) => ({
+        notation: item.notation || moveToNotation(item.move || item),
+        score: item.score,
+        delta: item.deltaToBest,
+      })),
+    };
+  }
+
+  CA.analysis = CA.analysis || {};
+  CA.analysis.summarizePrincipalVariation = summarizePrincipalVariation;
+  CA.analysis.summarizeAlternatives = summarizeAlternatives;
+})(window);
+
+PCF_CONTENT_000014
+@END
+
+@FILE
+PATH=js/app.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000015
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { createInitialState, resetState, undo, pauseAnalysis, resumeAnalysis } = CA.state;
+  const { generateMovesForSquare } = CA.moveGenerator;
+  const { applyMoveToState } = CA.applyMove;
+  const { renderBoard, renderPanel, bindUI } = CA.ui;
+
+  function isOwnPiece(piece, turn) {
+    return turn === "white" ? piece > 0 : piece < 0;
+  }
+
+  function createApp() {
+    const state = createInitialState();
+    const boardEl = document.getElementById("board");
+    const panelEl = document.getElementById("panel");
+    const statusEl = document.getElementById("status");
+    const newGameEl = document.getElementById("newGame");
+    const undoEl = document.getElementById("undo");
+    const pauseEl = document.getElementById("pauseAI");
+
+    let selectedMoves = [];
+
+    function computeAnalysis() {
+      if (!CA.engine || !CA.engine.evaluatePosition || !CA.engine.findBestMove) return;
+
+      const opening = CA.data && CA.data.detectOpening ? CA.data.detectOpening(state.moveHistory || []) : null;
+      const theme = CA.data && CA.data.recommendThemeByOpening ? CA.data.recommendThemeByOpening(opening) : null;
+      state.analysis.opening = opening;
+      state.analysis.theme = theme;
+
+      const evalOptions = { theme, themeId: theme?.id || "balanced" };
+      const evalResult = CA.engine.evaluatePosition(state.board, state.turn, evalOptions);
+      const searchResult = CA.engine.findBestMove(state.board, state.turn, state.analysis.depth || 2, evalOptions);
+
+      state.analysis.lastEvaluation = evalResult;
+      state.analysis.bestMove = searchResult.bestMove;
+      state.analysis.bestScore = searchResult.score;
+      state.analysis.depth = searchResult.depth;
+      state.analysis.principalVariation = searchResult.line || [];
+      state.analysis.topMoves = searchResult.topMoves || [];
+      state.analysis.bottomMoves = searchResult.bottomMoves || [];
+      state.analysis.transpositionSize = searchResult.transpositionSize ?? null;
+      state.analysis.positionExplanation = CA.analysis.explainEvaluation(evalResult);
+      state.analysis.variationSummary = CA.analysis.summarizePrincipalVariation(searchResult.line || []);
+      state.analysis.alternativeSummary = CA.analysis.summarizeAlternatives(searchResult.topMoves || [], searchResult.bottomMoves || []);
+      state.analysis.heatmap = CA.analysis.buildThreatHeatmap(state.board, state.turn, evalOptions);
+
+      const pvArrows = CA.analysis.buildArrowAnnotations(searchResult.line || [], { limit: 3 });
+      const topArrows = CA.analysis.buildCandidateArrowAnnotations(searchResult.topMoves || [], { limit: 3, role: "top" });
+      const bottomArrows = CA.analysis.buildCandidateArrowAnnotations(searchResult.bottomMoves || [], { limit: 3, role: "bottom" });
+      state.analysis.arrowAnnotations = [].concat(pvArrows, topArrows, bottomArrows);
+      state.analysis.heatmapSummary = CA.analysis.summarizeHeatmap(state.analysis.heatmap || []);
+
+      if (state.lastMove && state.lastMoveAnalysis && CA.engine.alphaBeta) {
+        const rootSide = state.lastMoveSide;
+        const searchDepth = Math.max(0, (state.lastMoveAnalysis.depth ?? state.analysis.depth ?? 2) - 1);
+        const candidate = CA.engine.alphaBeta(
+          state.board,
+          state.turn,
+          searchDepth,
+          -Infinity,
+          Infinity,
+          rootSide,
+          { transpositionTable: CA.engine.createTranspositionTable(1500), theme, themeId: theme?.id || "balanced" }
+        );
+
+        state.analysis.lastMoveReport = CA.analysis.buildMoveReport({
+          playedMove: state.lastMove,
+          playedScore: candidate.score,
+          bestMove: state.lastMoveAnalysis.bestMove,
+          bestScore: state.lastMoveAnalysis.bestScore,
+          depth: state.lastMoveAnalysis.depth,
+          evaluation: state.lastMoveAnalysis.evaluation,
+        });
+      } else {
+        state.analysis.lastMoveReport = null;
+      }
+    }
+
+    function recomputeSelectedMoves() {
+      selectedMoves = state.selected ? generateMovesForSquare(state.board, state.turn, state.selected) : [];
+    }
+
+    function render() {
+      computeAnalysis();
+      recomputeSelectedMoves();
+      renderBoard(boardEl, state, selectedMoves, handleSquareClick);
+      renderPanel(panelEl, state, selectedMoves);
+      if (statusEl) {
+        statusEl.textContent = state.gameOver ? (state.draw ? "Empate." : `Vencedor: ${state.winner}`) : `Turno atual: ${state.turn}`;
+      }
+    }
+
+    function handleSquareClick(x, y) {
+      if (state.gameOver) return;
+      const piece = state.board[y][x];
+
+      if (state.selected) {
+        const move = selectedMoves.find((candidate) => candidate.to[0] === x && candidate.to[1] === y);
+        if (move) {
+          applyMoveToState(state, move);
+          render();
+          return;
+        }
+      }
+
+      if (piece && isOwnPiece(piece, state.turn)) {
+        state.selected = [x, y];
+        render();
+        return;
+      }
+
+      state.selected = null;
+      render();
+    }
+
+    function handleNewGame() {
+      resetState(state);
+      render();
+    }
+
+    function handleUndo() {
+      undo(state);
+      render();
+    }
+
+    function handleTogglePause() {
+      state.mode.aiPaused ? resumeAnalysis(state) : pauseAnalysis(state);
+      render();
+    }
+
+    bindUI({
+      boardEl,
+      newGameEl,
+      undoEl,
+      pauseEl,
+      onCellClick: handleSquareClick,
+      onNewGame: handleNewGame,
+      onUndo: handleUndo,
+      onTogglePause: handleTogglePause,
+    });
+
+    return { state, render };
+  }
+
+  function bootstrap() {
+    if (typeof document === "undefined") return null;
+    const app=createApp();
+    const c=new CA.services.GameController(app); c.start(); return c;
+  }
+
+  global.CheckersAnalyzerApp = { createApp, bootstrap };
+  document.addEventListener("DOMContentLoaded", bootstrap);
+})(window);
+
+PCF_CONTENT_000015
+@END
+
+@FILE
+PATH=js/core/board.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000016
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { BOARD_SIZE, PIECES, STARTING_ROWS, SIDES } = CA.constants;
+  function createEmptyBoard(){ return Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(PIECES.EMPTY)); }
+  function createInitialBoard(){ const b = createEmptyBoard(); for(const row of STARTING_ROWS.BLACK) for(let x=0;x<BOARD_SIZE;x++) if((row+x)%2===1) b[row][x]=PIECES.BLACK_MAN; for(const row of STARTING_ROWS.WHITE) for(let x=0;x<BOARD_SIZE;x++) if((row+x)%2===1) b[row][x]=PIECES.WHITE_MAN; return b; }
+  function cloneBoard(board){ return board.map(r=>r.slice()); }
+  function isInsideBoard(x,y){ return x>=0&&x<BOARD_SIZE&&y>=0&&y<BOARD_SIZE; }
+  function isDarkSquare(x,y){ return (x+y)%2===1; }
+  function getPiece(board,x,y){ return isInsideBoard(x,y) ? board[y][x] : null; }
+  function setPiece(board,x,y,piece){ if(!isInsideBoard(x,y)) throw new RangeError(`Square out of bounds: (${x}, ${y})`); board[y][x]=piece; return board; }
+  function movePiece(board,from,to){ const piece=getPiece(board,from[0],from[1]); if(piece==null) throw new RangeError("Cannot move from out of bounds square"); setPiece(board,from[0],from[1],PIECES.EMPTY); setPiece(board,to[0],to[1],piece); return board; }
+  function countPieces(board){ const c={whiteMen:0,whiteKings:0,blackMen:0,blackKings:0}; for(let y=0;y<BOARD_SIZE;y++) for(let x=0;x<BOARD_SIZE;x++){ switch(board[y][x]){ case PIECES.WHITE_MAN:c.whiteMen++;break; case PIECES.WHITE_KING:c.whiteKings++;break; case PIECES.BLACK_MAN:c.blackMen++;break; case PIECES.BLACK_KING:c.blackKings++;break; } } return c; }
+  function countSidePieces(board, side){ const c=countPieces(board); return side===SIDES.WHITE ? c.whiteMen+c.whiteKings : c.blackMen+c.blackKings; }
+  function getAllPieces(board){ const pieces=[]; for(let y=0;y<BOARD_SIZE;y++) for(let x=0;x<BOARD_SIZE;x++) if(board[y][x]!==PIECES.EMPTY) pieces.push({x,y,piece:board[y][x]}); return pieces; }
+  function boardHash(board){ return board.map(r=>r.join(",")).join("|"); }
+  function boardToString(board){ return board.map(r=>r.map(c=>String(c).padStart(2," ")).join(" ")).join("\n"); }
+  CA.board = { createEmptyBoard, createInitialBoard, cloneBoard, isInsideBoard, isDarkSquare, getPiece, setPiece, movePiece, countPieces, countSidePieces, getAllPieces, boardHash, boardToString };
+})(window);
+
+PCF_CONTENT_000016
+@END
+
+@FILE
+PATH=js/core/constants.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000017
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const BOARD_SIZE = 8;
+  const SIDES = Object.freeze({ WHITE: "white", BLACK: "black" });
+  const PIECES = Object.freeze({ EMPTY: 0, WHITE_MAN: 1, WHITE_KING: 2, BLACK_MAN: -1, BLACK_KING: -2 });
+  const PIECE_VALUES = Object.freeze({ [PIECES.EMPTY]: 0, [PIECES.WHITE_MAN]: 100, [PIECES.WHITE_KING]: 175, [PIECES.BLACK_MAN]: -100, [PIECES.BLACK_KING]: -175 });
+  const GAME_STATUS = Object.freeze({ PLAYING: "playing", PAUSED: "paused", FINISHED: "finished" });
+  const MOVE_KIND = Object.freeze({ QUIET: "quiet", CAPTURE: "capture", MULTI_CAPTURE: "multi_capture", PROMOTION: "promotion" });
+  const DEFAULT_MODES = Object.freeze({ humanSide: "either", aiPaused: false });
+  const STARTING_ROWS = Object.freeze({ BLACK: [0, 1, 2], WHITE: [5, 6, 7] });
+  const DIAGONAL_VECTORS = Object.freeze([[-1,-1],[1,-1],[-1,1],[1,1]]);
+  const WHITE_FORWARD_VECTORS = Object.freeze([[-1,-1],[1,-1]]);
+  const BLACK_FORWARD_VECTORS = Object.freeze([[-1,1],[1,1]]);
+  const PROMOTION_ROWS = Object.freeze({ white: 0, black: BOARD_SIZE - 1 });
+  CA.constants = { BOARD_SIZE, SIDES, PIECES, PIECE_VALUES, GAME_STATUS, MOVE_KIND, DEFAULT_MODES, STARTING_ROWS, DIAGONAL_VECTORS, WHITE_FORWARD_VECTORS, BLACK_FORWARD_VECTORS, PROMOTION_ROWS };
+})(window);
+
+PCF_CONTENT_000017
+@END
+
+@FILE
+PATH=js/core/move.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000018
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { MOVE_KIND } = CA.constants;
+  function createMove({ from, to, captures=[], path=[from,to], promotion=false, kind=MOVE_KIND.QUIET, turnBefore=null, turnAfter=null, meta={} } = {}) {
+    if (!Array.isArray(from) || from.length !== 2) throw new TypeError("createMove requires a valid 'from' coordinate [x, y].");
+    if (!Array.isArray(to) || to.length !== 2) throw new TypeError("createMove requires a valid 'to' coordinate [x, y].");
+    return { from:[...from], to:[...to], captures:captures.map(s=>[...s]), path:path.map(s=>[...s]), promotion:Boolean(promotion), kind, turnBefore, turnAfter, meta:{...meta} };
+  }
+  function cloneMove(move){ return createMove(move); }
+  function isCaptureMove(move){ return Array.isArray(move?.captures) && move.captures.length > 0; }
+  function isMultiCaptureMove(move){ return isCaptureMove(move) && move.captures.length > 1; }
+  function coordToString([x,y]){ return `${x},${y}`; }
+  function moveToString(move){ if(!move) return ""; const separator = isCaptureMove(move) ? "x" : "-"; return `${coordToString(move.from)}${separator}${coordToString(move.to)}`; }
+  function moveKey(move){ if(!move) return ""; const normalized={ from: move.from?.map(Number), to: move.to?.map(Number), captures:Array.isArray(move.captures)?move.captures.map(s=>s.map(Number)):[], path:Array.isArray(move.path)?move.path.map(s=>s.map(Number)):[], promotion:Boolean(move.promotion), kind: move.kind ?? null }; return JSON.stringify(normalized); }
+  function sameMove(a,b){ return moveKey(a) === moveKey(b); }
+  function serializeMove(move){ return JSON.stringify(move); }
+  function deserializeMove(serializedMove){ const parsed = typeof serializedMove === "string" ? JSON.parse(serializedMove) : serializedMove; return cloneMove(parsed); }
+  CA.move = { createMove, cloneMove, isCaptureMove, isMultiCaptureMove, coordToString, moveToString, moveKey, sameMove, serializeMove, deserializeMove };
+})(window);
+
+PCF_CONTENT_000018
+@END
+
+@FILE
+PATH=js/core/notation.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000019
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { BOARD_SIZE } = CA.constants;
+  const { isCaptureMove } = CA.move;
+  function coordToNotation([x,y]){ const file=String.fromCharCode(97+x); const rank=BOARD_SIZE - y; return `${file}${rank}`; }
+  function moveToNotation(move){ if(!move) return ""; const sep = isCaptureMove(move) ? "x" : "-"; const path = Array.isArray(move.path) && move.path.length > 1 ? move.path : [move.from, move.to]; return path.map(coordToNotation).join(sep); }
+  function boardToNotation(board){ return board.map((row,y)=>row.map((cell,x)=>cell ? coordToNotation([x,y]) : "..").join(" ")).join("\n"); }
+  CA.notation = { coordToNotation, moveToNotation, boardToNotation };
+})(window);
+
+PCF_CONTENT_000019
+@END
+
+@FILE
+PATH=js/core/state.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000020
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { createInitialBoard, cloneBoard } = CA.board;
+  const { GAME_STATUS, DEFAULT_MODES, SIDES } = CA.constants;
+
+  function cloneMoveLite(move) {
+    if (!move) return null;
+    return {
+      ...move,
+      from: move.from ? [...move.from] : move.from,
+      to: move.to ? [...move.to] : move.to,
+      captures: Array.isArray(move.captures) ? move.captures.map((sq) => [...sq]) : [],
+      path: Array.isArray(move.path) ? move.path.map((sq) => [...sq]) : [],
+      meta: { ...(move.meta || {}) },
+    };
+  }
+
+  function createStateSnapshot(state) {
+    return {
+      board: cloneBoard(state.board),
+      turn: state.turn,
+      selected: state.selected ? [...state.selected] : null,
+      pendingCapture: state.pendingCapture ? [...state.pendingCapture] : null,
+      gameOver: state.gameOver,
+      winner: state.winner,
+      draw: state.draw,
+      status: state.status,
+      moveHistory: Array.isArray(state.moveHistory) ? state.moveHistory.map(cloneMoveLite) : [],
+      lastMove: cloneMoveLite(state.lastMove),
+      lastMoveSide: state.lastMoveSide || null,
+      lastMoveAnalysis: state.lastMoveAnalysis ? {
+        ...state.lastMoveAnalysis,
+        bestMove: cloneMoveLite(state.lastMoveAnalysis.bestMove),
+        evaluation: state.lastMoveAnalysis.evaluation ? {
+          ...state.lastMoveAnalysis.evaluation,
+          factors: { ...(state.lastMoveAnalysis.evaluation.factors || {}) },
+        } : null,
+      } : null,
+      mode: { ...state.mode },
+      analysis: {
+        ...state.analysis,
+        principalVariation: Array.isArray(state.analysis?.principalVariation) ? state.analysis.principalVariation.map((mv) => cloneMoveLite(mv)) : [],
+      },
+    };
+  }
+
+  function createInitialState(overrides = {}) {
+    return {
+      board: createInitialBoard(),
+      turn: SIDES.WHITE,
+      history: [],
+      future: [],
+      moveHistory: [],
+      selected: null,
+      pendingCapture: null,
+      lastMove: null,
+      lastMoveSide: null,
+      lastMoveAnalysis: null,
+      gameOver: false,
+      winner: null,
+      draw: false,
+      status: GAME_STATUS.PLAYING,
+      mode: { ...DEFAULT_MODES },
+      analysis: {
+        enabled: true,
+        depth: 4,
+        lastEvaluation: null,
+        principalVariation: [],
+        topMoves: [],
+        bottomMoves: [],
+        lastMoveReport: null,
+        opening: null,
+        theme: null,
+        arrowAnnotations: [],
+      },
+      ...overrides,
+    };
+  }
+
+  function cloneState(state) {
+    return {
+      ...createStateSnapshot(state),
+      history: state.history.map((snapshot) => ({ ...snapshot, board: cloneBoard(snapshot.board) })),
+      future: state.future.map((snapshot) => ({ ...snapshot, board: cloneBoard(snapshot.board) })),
+    };
+  }
+
+  function pushHistory(state) {
+    state.history.push(createStateSnapshot(state));
+    state.future.length = 0;
+    return state;
+  }
+
+  function undo(state) {
+    const previous = state.history.pop();
+    if (!previous) return state;
+
+    state.future.push(createStateSnapshot(state));
+    state.board = cloneBoard(previous.board);
+    state.turn = previous.turn;
+    state.selected = previous.selected ? [...previous.selected] : null;
+    state.pendingCapture = previous.pendingCapture ? [...previous.pendingCapture] : null;
+    state.gameOver = previous.gameOver;
+    state.winner = previous.winner;
+    state.draw = previous.draw;
+    state.status = previous.status;
+    state.moveHistory = Array.isArray(previous.moveHistory) ? previous.moveHistory.map(cloneMoveLite) : [];
+    state.lastMove = cloneMoveLite(previous.lastMove);
+    state.lastMoveSide = previous.lastMoveSide || null;
+    state.lastMoveAnalysis = previous.lastMoveAnalysis ? {
+      ...previous.lastMoveAnalysis,
+      bestMove: cloneMoveLite(previous.lastMoveAnalysis.bestMove),
+      evaluation: previous.lastMoveAnalysis.evaluation ? {
+        ...previous.lastMoveAnalysis.evaluation,
+        factors: { ...(previous.lastMoveAnalysis.evaluation.factors || {}) },
+      } : null,
+    } : null;
+    state.mode = { ...previous.mode };
+    state.analysis = {
+      ...previous.analysis,
+      principalVariation: Array.isArray(previous.analysis?.principalVariation) ? previous.analysis.principalVariation.map((mv) => cloneMoveLite(mv)) : [],
+    };
+    return state;
+  }
+
+  function switchTurn(state) {
+    state.turn = state.turn === SIDES.WHITE ? SIDES.BLACK : SIDES.WHITE;
+    return state;
+  }
+
+  function setGameOver(state, { winner = null, draw = false } = {}) {
+    state.gameOver = true;
+    state.status = GAME_STATUS.FINISHED;
+    state.winner = winner;
+    state.draw = Boolean(draw);
+    return state;
+  }
+
+  function pauseAnalysis(state) {
+    state.mode.aiPaused = true;
+    state.status = GAME_STATUS.PAUSED;
+    return state;
+  }
+
+  function resumeAnalysis(state) {
+    state.mode.aiPaused = false;
+    state.status = GAME_STATUS.PLAYING;
+    return state;
+  }
+
+  function resetState(state) {
+    const fresh = createInitialState();
+    Object.assign(state, fresh);
+    return state;
+  }
+
+  function clearSelection(state) {
+    state.selected = null;
+    state.pendingCapture = null;
+    return state;
+  }
+
+  CA.state = { createStateSnapshot, createInitialState, cloneState, pushHistory, undo, switchTurn, setGameOver, pauseAnalysis, resumeAnalysis, resetState, clearSelection };
+})(window);
+
+PCF_CONTENT_000020
+@END
+
+@FILE
+PATH=js/data/openings.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000021
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  CA.data = CA.data || {};
+
+  const openings = [
+    {
+      id: "central-exchange",
+      name: "Abertura Central",
+      description: "Sequência que prioriza o centro e ativa trocas cedo.",
+      moves: ["b6-a5", "g3-h4", "a5-b4", "h4-g5"],
+      styleHint: "positional",
+    },
+    {
+      id: "edge-probe",
+      name: "Pressão de Ala",
+      description: "Linha que explora avanço lateral e ameaça de captura longa.",
+      moves: ["c3-b4", "f6-g5", "b4-c5"],
+      styleHint: "aggressive",
+    },
+    {
+      id: "quiet-center",
+      name: "Centro Silencioso",
+      description: "Desenvolvimento estável com pouca exposição imediata.",
+      moves: ["d2-e3", "e7-d6", "c1-b2"],
+      styleHint: "defensive",
+    },
+    {
+      id: "counter-setup",
+      name: "Contrajogo",
+      description: "Prepara resposta tática após a primeira troca.",
+      moves: ["b6-a5", "c3-b4", "a5-c3"],
+      styleHint: "tactical",
+    },
+    {
+      id: "mirror-center",
+      name: "Espelho Central",
+      description: "Ambos os lados ocupam o centro sem ruptura imediata.",
+      moves: ["d2-e3", "c7-d6", "e3-f4", "d6-e5"],
+      styleHint: "positional",
+    },
+    {
+      id: "slow-build",
+      name: "Construção Lenta",
+      description: "Linha de desenvolvimento paciente com menor risco.",
+      moves: ["b2-a3", "g7-f6", "a3-b4"],
+      styleHint: "balanced",
+    },
+    {
+      id: "sharp-attack",
+      name: "Ataque Curto",
+      description: "Linha curta e tática que tenta criar iniciativa cedo.",
+      moves: ["c3-d4", "f6-e5", "d4xf6"],
+      styleHint: "aggressive",
+    },
+    {
+      id: "trap-ready",
+      name: "Preparação de Armação",
+      description: "Estrutura voltada a armadilhas e respostas forçadas.",
+      moves: ["e3-d4", "b6-c5", "d4xb6"],
+      styleHint: "tactical",
+    },
+  ];
+
+  function detectOpening(moveHistory = []) {
+    const notationHistory = moveHistory.map((move) => CA.notation.moveToNotation(move));
+    let best = null;
+    let bestProgress = 0;
+
+    for (const opening of openings) {
+      const limit = Math.min(notationHistory.length, opening.moves.length);
+      let matches = 0;
+      for (let i = 0; i < limit; i += 1) {
+        if (notationHistory[i] !== opening.moves[i]) break;
+        matches += 1;
+      }
+
+      if (matches > bestProgress) {
+        bestProgress = matches;
+        best = opening;
+      }
+    }
+
+    if (best && bestProgress > 0) {
+      return {
+        ...best,
+        matchedMoves: bestProgress,
+        progress: Math.min(1, bestProgress / best.moves.length),
+        inProgress: bestProgress < best.moves.length,
+      };
+    }
+
+    return {
+      id: null,
+      name: "Abertura não reconhecida",
+      description: "Ainda não há um padrão de abertura suficiente para identificação.",
+      moves: [],
+      styleHint: "balanced",
+      matchedMoves: 0,
+      progress: 0,
+      inProgress: false,
+    };
+  }
+
+  function listOpenings() {
+    return openings.map((opening) => ({ ...opening }));
+  }
+
+  function suggestOpenings(moveHistory = [], limit = 3) {
+    const notationHistory = moveHistory.map((move) => CA.notation.moveToNotation(move));
+    const scored = openings.map((opening) => {
+      let matches = 0;
+      for (let i = 0; i < Math.min(notationHistory.length, opening.moves.length); i += 1) {
+        if (opening.moves[i] !== notationHistory[i]) break;
+        matches += 1;
+      }
+      return {
+        ...opening,
+        matchedMoves: matches,
+        progress: opening.moves.length ? matches / opening.moves.length : 0,
+      };
+    }).sort((a, b) => b.progress - a.progress || b.matchedMoves - a.matchedMoves);
+
+    return scored.slice(0, limit).filter((opening) => opening.matchedMoves > 0);
+  }
+
+  CA.data.openings = openings;
+  CA.data.detectOpening = detectOpening;
+  CA.data.listOpenings = listOpenings;
+  CA.data.suggestOpenings = suggestOpenings;
+})(window);
+
+PCF_CONTENT_000021
+@END
+
+@FILE
+PATH=js/data/themes.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000022
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  CA.data = CA.data || {};
+
+  const themes = [
+    {
+      id: "balanced",
+      name: "Equilibrado",
+      description: "Pontuação neutra, sem exagerar em material ou risco.",
+      weights: { material: 100, mobility: 3, center: 6, promotionThreat: 20, safety: 2 },
+    },
+    {
+      id: "aggressive",
+      name: "Agressivo",
+      description: "Valoriza captura, promoção e iniciativa.",
+      weights: { material: 100, mobility: 2, center: 4, promotionThreat: 28, safety: 1 },
+    },
+    {
+      id: "positional",
+      name: "Posicional",
+      description: "Prefere centro, mobilidade e estrutura estável.",
+      weights: { material: 100, mobility: 5, center: 10, promotionThreat: 16, safety: 4 },
+    },
+    {
+      id: "defensive",
+      name: "Defensivo",
+      description: "Reduz exposição e prioriza segurança da posição.",
+      weights: { material: 100, mobility: 2, center: 4, promotionThreat: 12, safety: 8 },
+    },
+    {
+      id: "tactical",
+      name: "Tático",
+      description: "Favorece motivos de cálculo curto e táticas de captura.",
+      weights: { material: 100, mobility: 4, center: 4, promotionThreat: 24, safety: 2 },
+    },
+  ];
+
+  function getTheme(id = "balanced") {
+    return themes.find((theme) => theme.id === id) || themes[0];
+  }
+
+  function listThemes() {
+    return themes.map((theme) => ({ ...theme, weights: { ...theme.weights } }));
+  }
+
+  function recommendThemeByOpening(opening) {
+    const openingTheme = opening?.styleHint || "balanced";
+    return getTheme(openingTheme);
+  }
+
+  CA.data.themes = themes;
+  CA.data.getTheme = getTheme;
+  CA.data.listThemes = listThemes;
+  CA.data.recommendThemeByOpening = recommendThemeByOpening;
+})(window);
+
+PCF_CONTENT_000022
+@END
+
+@FILE
+PATH=js/engine/alphabeta.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000023
+
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { SIDES } = CA.constants;
+  const { applyMoveToBoard, generateLegalMoves } = CA.moveGenerator;
+  const { orderMoves } = CA.engine;
+  const { evaluatePosition } = CA.engine;
+
+  function opposite(side) {
+    return side === SIDES.WHITE ? SIDES.BLACK : SIDES.WHITE;
+  }
+
+  function alphaBeta(board, sideToMove, depth, alpha, beta, rootSide, options = {}) {
+    const rootPerspective = rootSide || sideToMove;
+    const table = options.transpositionTable || null;
+    const ttKey = table ? table.key(board, sideToMove, depth) : null;
+
+    if (table && table.has(ttKey)) {
+      const cached = table.get(ttKey);
+      if (cached && cached.depth >= depth) {
+        return cached;
+      }
+    }
+
+    if (depth <= 0) {
+      const evalResult = evaluatePosition(board, rootPerspective, options);
+      const result = { score: evalResult.score, line: [], leaf: evalResult, depth };
+      if (table) table.set(ttKey, result);
+      return result;
+    }
+
+    const moves = orderMoves(board, sideToMove, generateLegalMoves(board, sideToMove, options), evaluatePosition);
+    if (moves.length === 0) {
+      const evalResult = evaluatePosition(board, rootPerspective, options);
+      const result = { score: evalResult.score - 9999, line: [], leaf: evalResult, terminal: true, depth };
+      if (table) table.set(ttKey, result);
+      return result;
+    }
+
+    const maximizing = sideToMove === rootPerspective;
+    let bestScore = maximizing ? -Infinity : Infinity;
+    let bestLine = [];
+    let bestMove = null;
+
+    for (const move of moves) {
+      const nextBoard = applyMoveToBoard(board, move);
+      const result = alphaBeta(nextBoard, opposite(sideToMove), depth - 1, alpha, beta, rootPerspective, options);
+      const score = result.score;
+
+      if (maximizing) {
+        if (score > bestScore) {
+          bestScore = score;
+          bestLine = [move].concat(result.line || []);
+          bestMove = move;
+        }
+        alpha = Math.max(alpha, bestScore);
+        if (beta <= alpha) break;
+      } else {
+        if (score < bestScore) {
+          bestScore = score;
+          bestLine = [move].concat(result.line || []);
+          bestMove = move;
+        }
+        beta = Math.min(beta, bestScore);
+        if (beta <= alpha) break;
+      }
+    }
+
+    const result = { score: bestScore, bestMove, line: bestLine, depth, nodes: moves.length };
+    if (table) table.set(ttKey, result);
+    return result;
+  }
+
+  CA.engine = CA.engine || {};
+  CA.engine.alphaBeta = alphaBeta;
+})(window);
+
+PCF_CONTENT_000023
+@END
+
+@FILE
+PATH=js/engine/evaluation.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000024
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { PIECES, SIDES, BOARD_SIZE } = CA.constants;
+  const { generateLegalMoves } = CA.moveGenerator;
+  const CENTER = new Set(["2,2","3,2","4,2","5,2","2,3","3,3","4,3","5,3","2,4","3,4","4,4","5,4","2,5","3,5","4,5","5,5"]);
+
+  const DEFAULT_WEIGHTS = {
+    material: 100,
+    mobility: 3,
+    center: 6,
+    promotionThreat: 20,
+    safety: 2,
+  };
+
+  function pieceValue(piece) {
+    switch (piece) {
+      case PIECES.WHITE_MAN: return 100;
+      case PIECES.WHITE_KING: return 180;
+      case PIECES.BLACK_MAN: return -100;
+      case PIECES.BLACK_KING: return -180;
+      default: return 0;
+    }
+  }
+
+  function materialScore(board) {
+    let score = 0;
+    for (let y = 0; y < BOARD_SIZE; y += 1) {
+      for (let x = 0; x < BOARD_SIZE; x += 1) score += pieceValue(board[y][x]);
+    }
+    return score;
+  }
+
+  function mobilityScore(board) {
+    const white = generateLegalMoves(board, SIDES.WHITE).length;
+    const black = generateLegalMoves(board, SIDES.BLACK).length;
+    return (white - black) * 3;
+  }
+
+  function centerScore(board) {
+    let score = 0;
+    for (let y = 0; y < BOARD_SIZE; y += 1) {
+      for (let x = 0; x < BOARD_SIZE; x += 1) {
+        const piece = board[y][x];
+        if (piece === PIECES.EMPTY) continue;
+        if (CENTER.has(`${x},${y}`)) score += piece > 0 ? 6 : -6;
+      }
+    }
+    return score;
+  }
+
+  function promotionThreatScore(board) {
+    let score = 0;
+    for (let y = 0; y < BOARD_SIZE; y += 1) {
+      for (let x = 0; x < BOARD_SIZE; x += 1) {
+        const piece = board[y][x];
+        if (piece === PIECES.WHITE_MAN && y === 1) score += 20;
+        if (piece === PIECES.BLACK_MAN && y === 6) score -= 20;
+      }
+    }
+    return score;
+  }
+
+  function safetyScore(board) {
+    let score = 0;
+    for (let y = 0; y < BOARD_SIZE; y += 1) {
+      for (let x = 0; x < BOARD_SIZE; x += 1) {
+        const piece = board[y][x];
+        if (piece === PIECES.EMPTY) continue;
+        const edge = x === 0 || x === 7 || y === 0 || y === 7 ? 1 : 0;
+        score += (piece > 0 ? -2 : 2) * edge;
+      }
+    }
+    return score;
+  }
+
+  function resolveThemeWeights(options = {}) {
+    if (options.weights) return { ...DEFAULT_WEIGHTS, ...options.weights };
+
+    const theme =
+      options.theme ||
+      (options.themeId && CA.data && CA.data.getTheme ? CA.data.getTheme(options.themeId) : null) ||
+      (CA.data && CA.data.getTheme ? CA.data.getTheme("balanced") : null);
+
+    return { ...DEFAULT_WEIGHTS, ...(theme?.weights || {}) };
+  }
+
+  function evaluatePosition(board, side, options = {}) {
+    const raw = {
+      material: materialScore(board),
+      mobility: mobilityScore(board),
+      center: centerScore(board),
+      promotionThreat: promotionThreatScore(board),
+      safety: safetyScore(board),
+    };
+
+    const weights = resolveThemeWeights(options);
+    const weighted = {
+      material: raw.material * (weights.material / 100),
+      mobility: raw.mobility * weights.mobility,
+      center: raw.center * weights.center,
+      promotionThreat: raw.promotionThreat * weights.promotionThreat,
+      safety: raw.safety * weights.safety,
+    };
+
+    const total = weighted.material + weighted.mobility + weighted.center + weighted.promotionThreat + weighted.safety;
+    const score = side === SIDES.WHITE ? total : -total;
+    const legalMoves = generateLegalMoves(board, side, options);
+
+    return {
+      score,
+      perspective: side,
+      theme: options.theme?.name || options.themeId || "balanced",
+      weights,
+      factors: raw,
+      weightedFactors: weighted,
+      summary: score >= 40 ? "favorece a posição" : score <= -40 ? "desfavorável" : "equilibrada",
+      mobility: legalMoves.length,
+      legalMoves,
+    };
+  }
+
+  CA.engine = CA.engine || {};
+  CA.engine.evaluatePosition = evaluatePosition;
+})(window);
+
+PCF_CONTENT_000024
+@END
+
+@FILE
+PATH=js/engine/minimax.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000025
+
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { SIDES } = CA.constants;
+  const { generateLegalMoves, applyMoveToBoard } = CA.moveGenerator;
+  const { alphaBeta } = CA.engine;
+  const { evaluatePosition } = CA.engine;
+  const { orderMoves } = CA.engine;
+
+  function findBestMove(board, side, depth = 2, options = {}) {
+    const transpositionTable = options.transpositionTable || CA.engine.createTranspositionTable(6000);
+    const analysis = alphaBeta(board, side, depth, -Infinity, Infinity, side, { ...options, transpositionTable });
+    const orderedMoves = orderMoves(board, side, generateLegalMoves(board, side, options), evaluatePosition);
+
+    const scored = orderedMoves.map((move) => {
+      const next = applyMoveToBoard(board, move);
+      const reply = alphaBeta(next, side === SIDES.WHITE ? SIDES.BLACK : SIDES.WHITE, Math.max(0, depth - 1), -Infinity, Infinity, side, { ...options, transpositionTable });
+      return { move, score: reply.score, notation: CA.notation.moveToNotation(move) };
+    }).sort((a, b) => b.score - a.score);
+
+    return {
+      bestMove: analysis.bestMove || orderedMoves[0] || null,
+      score: analysis.score,
+      depth,
+      line: analysis.line || [],
+      orderedMoves,
+      topMoves: scored.slice(0, 3),
+      bottomMoves: scored.slice(-3).reverse(),
+      transpositionSize: transpositionTable.size(),
+    };
+  }
+
+  CA.engine = CA.engine || {};
+  CA.engine.findBestMove = findBestMove;
+})(window);
+
+PCF_CONTENT_000025
+@END
+
+@FILE
+PATH=js/engine/ordering.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000026
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  function moveScore(move) {
+    let score = 0;
+    score += (move.captures?.length || 0) * 1000;
+    if (move.promotion) score += 500;
+    score += Math.max(0, 10 - (Math.abs(move.to[0] - 3.5) + Math.abs(move.to[1] - 3.5))) * 5;
+    if (move.kind === "multi_capture") score += 250;
+    if (move.meta?.isKing) score += 40;
+    if (move.meta?.captureCount) score += move.meta.captureCount * 60;
+    return score;
+  }
+  function orderMoves(board, side, moves, evaluator) {
+    return [...moves].sort((a, b) => moveScore(b) - moveScore(a));
+  }
+  CA.engine = CA.engine || {};
+  CA.engine.orderMoves = orderMoves;
+})(window);
+
+PCF_CONTENT_000026
+@END
+
+@FILE
+PATH=js/engine/transposition.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000027
+
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { boardHash } = CA.board;
+
+  function createTranspositionTable(maxEntries = 4000) {
+    const map = new Map();
+
+    function pruneIfNeeded() {
+      while (map.size > maxEntries) {
+        const firstKey = map.keys().next().value;
+        if (firstKey === undefined) break;
+        map.delete(firstKey);
+      }
+    }
+
+    return {
+      get(key) {
+        return map.get(key);
+      },
+      set(key, value) {
+        map.set(key, value);
+        pruneIfNeeded();
+        return value;
+      },
+      has(key) {
+        return map.has(key);
+      },
+      clear() {
+        map.clear();
+      },
+      size() {
+        return map.size;
+      },
+      key(board, side, depth) {
+        return `${boardHash(board)}|${side}|${depth}`;
+      }
+    };
+  }
+
+  CA.engine = CA.engine || {};
+  CA.engine.createTranspositionTable = createTranspositionTable;
+})(window);
+
+PCF_CONTENT_000027
+@END
+
+@FILE
+PATH=js/rules/applyMove.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000028
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { clearSelection, pushHistory, setGameOver, switchTurn } = CA.state;
+  const { applyMoveToBoard } = CA.moveGenerator;
+  const { findMatchingLegalMove } = CA.legality;
+  const { getGameOutcome } = CA.victoryRules;
+
+  function cloneMoveLite(move) {
+    if (!move) return null;
+    return {
+      ...move,
+      from: move.from ? [...move.from] : move.from,
+      to: move.to ? [...move.to] : move.to,
+      captures: Array.isArray(move.captures) ? move.captures.map((sq) => [...sq]) : [],
+      path: Array.isArray(move.path) ? move.path.map((sq) => [...sq]) : [],
+      meta: { ...(move.meta || {}) },
+    };
+  }
+
+  function applyMoveToState(state, candidateMove, options = {}) {
+    const legalMove = findMatchingLegalMove(state.board, state.turn, candidateMove, options);
+    if (!legalMove) throw new Error("Illegal move.");
+
+    pushHistory(state);
+    state.board = applyMoveToBoard(state.board, legalMove);
+    state.moveHistory = Array.isArray(state.moveHistory) ? state.moveHistory : [];
+    state.moveHistory.push(cloneMoveLite(legalMove));
+    state.lastMove = cloneMoveLite(legalMove);
+    state.lastMoveSide = state.turn;
+    state.lastMoveAnalysis = state.analysis && state.analysis.bestMove ? {
+      bestMove: cloneMoveLite(state.analysis.bestMove),
+      bestScore: state.analysis.bestScore ?? null,
+      depth: state.analysis.depth ?? null,
+      evaluation: state.analysis.lastEvaluation ? {
+        ...state.analysis.lastEvaluation,
+        factors: { ...(state.analysis.lastEvaluation.factors || {}) },
+      } : null,
+    } : null;
+
+    clearSelection(state);
+    switchTurn(state);
+    state.analysis.lastEvaluation = null;
+    state.analysis.principalVariation = [];
+    state.analysis.topMoves = [];
+    state.analysis.bottomMoves = [];
+    state.analysis.lastMoveReport = null;
+    state.analysis.opening = null;
+    state.analysis.arrowAnnotations = [];
+    const outcome = getGameOutcome(state.board, state.turn, options);
+    if (outcome.status === "finished") setGameOver(state, { winner: outcome.winner, draw: outcome.draw });
+    else { state.gameOver = false; state.winner = null; state.draw = false; state.status = "playing"; }
+    return legalMove;
+  }
+  CA.applyMove = { applyMoveToState };
+})(window);
+
+PCF_CONTENT_000028
+@END
+
+@FILE
+PATH=js/rules/captureRules.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000029
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { DIAGONAL_VECTORS, PIECES } = CA.constants;
+  const { cloneBoard, isInsideBoard, setPiece } = CA.board;
+  const { createMove } = CA.move;
+  const { getPieceSide, isKingPiece, annotateMovePromotion } = CA.promotionRules;
+  function coordKey(x,y){ return `${x},${y}`; }
+  function hasCapturedAt(capturedSet,x,y){ return capturedSet.has(coordKey(x,y)); }
+  function withMovedPiece(board, from, to, piece){ const next=cloneBoard(board); setPiece(next, from[0], from[1], PIECES.EMPTY); setPiece(next, to[0], to[1], piece); return next; }
+  function buildMoveFromPath({ from, path, captures, piece }) { const to=path[path.length-1]; return annotateMovePromotion(createMove({ from, to, captures, path, kind: captures.length > 1 ? "multi_capture" : "capture", meta:{ piece, isKing:isKingPiece(piece), captureCount:captures.length } }), piece); }
+  function recurseCaptures(board,x,y,piece,capturedSet,path,captures,results){ const side=getPieceSide(piece); const king=isKingPiece(piece); let foundAnyCapture=false;
+    for(const [dx,dy] of DIAGONAL_VECTORS){
+      if(king){
+        let scanX=x+dx, scanY=y+dy, foundEnemy=null;
+        while(isInsideBoard(scanX, scanY)){
+          const cell=board[scanY][scanX];
+          if(!foundEnemy){
+            if(cell===PIECES.EMPTY && !hasCapturedAt(capturedSet, scanX, scanY)){ scanX+=dx; scanY+=dy; continue; }
+            if(cell!==PIECES.EMPTY && getPieceSide(cell)!==side && !hasCapturedAt(capturedSet, scanX, scanY)){ foundEnemy={x:scanX,y:scanY}; scanX+=dx; scanY+=dy; continue; }
+            break;
+          }
+          if(cell!==PIECES.EMPTY || hasCapturedAt(capturedSet, scanX, scanY)) break;
+          foundAnyCapture=true;
+          const nextPath=path.concat([[scanX, scanY]]);
+          const nextCaptures=captures.concat([[foundEnemy.x, foundEnemy.y]]);
+          const nextCapturedSet=new Set(capturedSet); nextCapturedSet.add(coordKey(foundEnemy.x, foundEnemy.y));
+          const nextBoard=withMovedPiece(board, [x,y], [scanX,scanY], piece); nextBoard[foundEnemy.y][foundEnemy.x]=PIECES.EMPTY;
+          recurseCaptures(nextBoard, scanX, scanY, piece, nextCapturedSet, nextPath, nextCaptures, results);
+          scanX+=dx; scanY+=dy;
+        }
+      } else {
+        const midX=x+dx, midY=y+dy, landX=x+dx*2, landY=y+dy*2;
+        if(!isInsideBoard(midX,midY) || !isInsideBoard(landX,landY)) continue;
+        if(hasCapturedAt(capturedSet, midX, midY)) continue;
+        const middlePiece=board[midY][midX], landingPiece=board[landY][landX];
+        if(middlePiece!==PIECES.EMPTY && getPieceSide(middlePiece)!==side && landingPiece===PIECES.EMPTY){
+          foundAnyCapture=true;
+          const nextPath=path.concat([[landX, landY]]);
+          const nextCaptures=captures.concat([[midX, midY]]);
+          const nextCapturedSet=new Set(capturedSet); nextCapturedSet.add(coordKey(midX, midY));
+          const nextBoard=withMovedPiece(board, [x,y], [landX, landY], piece); nextBoard[midY][midX]=PIECES.EMPTY;
+          recurseCaptures(nextBoard, landX, landY, piece, nextCapturedSet, nextPath, nextCaptures, results);
+        }
+      }
+    }
+    if(!foundAnyCapture && captures.length>0) results.push(buildMoveFromPath({ from:path[0], path, captures, piece }));
+  }
+  function generateCaptureSequences(board,x,y){ const piece = board[y] && board[y][x]; if(piece==null || piece===PIECES.EMPTY) return []; const results=[]; recurseCaptures(board,x,y,piece,new Set(),[[x,y]],[],results); return results; }
+  function getCaptureSequencesForSide(board, side, forcedFrom=null){ const sequences=[]; for(let y=0;y<board.length;y++) for(let x=0;x<board[y].length;x++){ const piece=board[y][x]; if(piece===PIECES.EMPTY) continue; if(getPieceSide(piece)!==side) continue; if(forcedFrom && (forcedFrom[0]!==x || forcedFrom[1]!==y)) continue; sequences.push(...generateCaptureSequences(board,x,y)); } return sequences; }
+  function hasAnyCapture(board, side){ return getCaptureSequencesForSide(board, side).length > 0; }
+  function maxCaptureLength(moves){ return moves.reduce((m,move)=>Math.max(m, move.captures.length), 0); }
+  function filterMaximumCaptures(moves){ if(!moves.length) return []; const max=maxCaptureLength(moves); return moves.filter(move=>move.captures.length===max); }
+  CA.captureRules = { generateCaptureSequences, getCaptureSequencesForSide, hasAnyCapture, maxCaptureLength, filterMaximumCaptures };
+})(window);
+
+PCF_CONTENT_000029
+@END
+
+@FILE
+PATH=js/rules/legality.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000030
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { moveKey, sameMove } = CA.move;
+  const { generateLegalMoves } = CA.moveGenerator;
+  function findMatchingLegalMove(board, side, candidateMove, options={}){ const legalMoves = generateLegalMoves(board, side, options); const candidateKey = moveKey(candidateMove); for(const legalMove of legalMoves){ if(moveKey(legalMove) === candidateKey || sameMove(legalMove, candidateMove)) return legalMove; } return null; }
+  function isLegalMove(board, side, candidateMove, options={}){ return findMatchingLegalMove(board, side, candidateMove, options) !== null; }
+  function assertLegalMove(board, side, candidateMove, options={}){ const match=findMatchingLegalMove(board, side, candidateMove, options); if(!match) throw new Error("Illegal move."); return match; }
+  CA.legality = { isLegalMove, findMatchingLegalMove, assertLegalMove };
+})(window);
+
+PCF_CONTENT_000030
+@END
+
+@FILE
+PATH=js/rules/moveGenerator.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000031
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { BOARD_SIZE, PIECES, SIDES, MOVE_KIND, WHITE_FORWARD_VECTORS, BLACK_FORWARD_VECTORS, DIAGONAL_VECTORS } = CA.constants;
+  const { isInsideBoard, cloneBoard } = CA.board;
+  const { createMove } = CA.move;
+  const { getCaptureSequencesForSide, filterMaximumCaptures } = CA.captureRules;
+  const { annotateMovePromotion, getPieceSide, isKingPiece } = CA.promotionRules;
+
+  function forwardVectorsForSide(side){ return side === SIDES.WHITE ? WHITE_FORWARD_VECTORS : BLACK_FORWARD_VECTORS; }
+  function isFriendlyPiece(piece, side){ return getPieceSide(piece) === side; }
+  function buildQuietMove(from, to, piece){ return annotateMovePromotion(createMove({ from, to, captures:[], path:[from,to], kind: MOVE_KIND.QUIET, meta:{ piece, isKing:isKingPiece(piece), captureCount:0 } }), piece); }
+  function getQuietMovesForPiece(board, x, y){
+    const piece=board[y][x], side=getPieceSide(piece); if(!side || piece===PIECES.EMPTY) return [];
+    const moves=[], dirs = isKingPiece(piece) ? DIAGONAL_VECTORS : forwardVectorsForSide(side);
+    for(const [dx,dy] of dirs){
+      if(isKingPiece(piece)){
+        let nx=x+dx, ny=y+dy;
+        while(isInsideBoard(nx,ny) && board[ny][nx]===PIECES.EMPTY){ moves.push(buildQuietMove([x,y],[nx,ny],piece)); nx+=dx; ny+=dy; }
+      } else {
+        const nx=x+dx, ny=y+dy;
+        if(isInsideBoard(nx,ny) && board[ny][nx]===PIECES.EMPTY) moves.push(buildQuietMove([x,y],[nx,ny],piece));
+      }
+    }
+    return moves;
+  }
+  function generateLegalMoves(board, side, options={}){
+    const forcedFrom = options.forcedFrom ?? null;
+    const captureMoves = [];
+    for(let y=0;y<BOARD_SIZE;y++) for(let x=0;x<BOARD_SIZE;x++){
+      const piece=board[y][x];
+      if(!isFriendlyPiece(piece,side)) continue;
+      if(forcedFrom && (forcedFrom[0]!==x || forcedFrom[1]!==y)) continue;
+      captureMoves.push(...getCaptureSequencesForSide(board, side, [x,y]));
+    }
+    if(captureMoves.length){ const filtered = filterMaximumCaptures(captureMoves); return forcedFrom ? filtered.filter(m=>m.from[0]===forcedFrom[0] && m.from[1]===forcedFrom[1]) : filtered; }
+    if(options.captureOnly) return [];
+    const quietMoves=[];
+    for(let y=0;y<BOARD_SIZE;y++) for(let x=0;x<BOARD_SIZE;x++){
+      const piece=board[y][x];
+      if(!isFriendlyPiece(piece,side)) continue;
+      if(forcedFrom && (forcedFrom[0]!==x || forcedFrom[1]!==y)) continue;
+      quietMoves.push(...getQuietMovesForPiece(board,x,y));
+    }
+    return quietMoves;
+  }
+  function generateMovesForSquare(board, side, from, options={}){ return generateLegalMoves(board, side, { ...options, forcedFrom: from }); }
+  function applyMoveToBoard(board, move, { removeCaptured=true, promote=true } = {}){
+    const next=cloneBoard(board);
+    const piece=next[move.from[1]][move.from[0]];
+    next[move.from[1]][move.from[0]]=PIECES.EMPTY;
+    next[move.to[1]][move.to[0]]=piece;
+    if(removeCaptured) for(const [cx,cy] of move.captures || []) next[cy][cx]=PIECES.EMPTY;
+    if(promote && move.promotion) next[move.to[1]][move.to[0]] = piece > 0 ? PIECES.WHITE_KING : PIECES.BLACK_KING;
+    return next;
+  }
+  CA.moveGenerator = { getQuietMovesForPiece, generateLegalMoves, generateMovesForSquare, applyMoveToBoard };
+})(window);
+
+PCF_CONTENT_000031
+@END
+
+@FILE
+PATH=js/rules/promotionRules.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000032
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { PIECES, PROMOTION_ROWS, SIDES, MOVE_KIND } = CA.constants;
+  function getPieceSide(piece){ if(piece>0) return SIDES.WHITE; if(piece<0) return SIDES.BLACK; return null; }
+  function isKingPiece(piece){ return Math.abs(piece) === PIECES.WHITE_KING; }
+  function isManPiece(piece){ return piece === PIECES.WHITE_MAN || piece === PIECES.BLACK_MAN; }
+  function shouldPromote(piece,toY){ const side=getPieceSide(piece); if(!side || isKingPiece(piece)) return false; return toY === PROMOTION_ROWS[side]; }
+  function promotePiece(piece){ if(piece===PIECES.WHITE_MAN) return PIECES.WHITE_KING; if(piece===PIECES.BLACK_MAN) return PIECES.BLACK_KING; return piece; }
+  function applyPromotion(board, move, piece){ if(!move || !shouldPromote(piece, move.to[1])) return board; board[move.to[1]][move.to[0]] = promotePiece(piece); return board; }
+  function annotateMovePromotion(move, piece){ const promotion=shouldPromote(piece, move.to[1]); if(!promotion) return move; return { ...move, promotion:true, kind: move.kind === MOVE_KIND.QUIET ? MOVE_KIND.PROMOTION : move.kind, meta:{ ...(move.meta||{}), promotion:true, promotedTo: promotePiece(piece) } }; }
+  function promotionRowForSide(side){ return PROMOTION_ROWS[side] ?? null; }
+  CA.promotionRules = { getPieceSide, isKingPiece, isManPiece, shouldPromote, promotePiece, applyPromotion, annotateMovePromotion, promotionRowForSide };
+})(window);
+
+PCF_CONTENT_000032
+@END
+
+@FILE
+PATH=js/rules/victoryRules.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000033
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { SIDES, GAME_STATUS } = CA.constants;
+  const { countSidePieces } = CA.board;
+  const { generateLegalMoves } = CA.moveGenerator;
+  function getOpponentSide(side){ return side === SIDES.WHITE ? SIDES.BLACK : SIDES.WHITE; }
+  function hasLegalMove(board, side, options={}){ return generateLegalMoves(board, side, options).length > 0; }
+  function getWinner(board, sideToMove, options={}){
+    const whitePieces = countSidePieces(board, SIDES.WHITE), blackPieces = countSidePieces(board, SIDES.BLACK);
+    if(whitePieces === 0 && blackPieces === 0) return null;
+    if(whitePieces === 0) return SIDES.BLACK;
+    if(blackPieces === 0) return SIDES.WHITE;
+    if(generateLegalMoves(board, sideToMove, options).length === 0) return getOpponentSide(sideToMove);
+    return null;
+  }
+  function getGameOutcome(board, sideToMove, options={}){
+    const winner=getWinner(board, sideToMove, options);
+    if(winner) return { status: GAME_STATUS.FINISHED, winner, draw:false, reason:"no_legal_moves_or_no_pieces" };
+    return { status: GAME_STATUS.PLAYING, winner:null, draw:false, reason:"ongoing" };
+  }
+  CA.victoryRules = { getOpponentSide, hasLegalMove, getWinner, getGameOutcome };
+})(window);
+
+PCF_CONTENT_000033
+@END
+
+@FILE
+PATH=js/services/GameController.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000034
+(function(global){
+const CA=global.CheckersAnalyzer=global.CheckersAnalyzer||{};
+function GameController(app){this.app=app;}
+GameController.prototype.start=function(){this.app.render();};
+CA.services=CA.services||{};
+CA.services.GameController=GameController;
+})(window);
+
+PCF_CONTENT_000034
+@END
+
+@FILE
+PATH=js/ui/arrows.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000035
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+
+  function squareCenter(x, y, boardRect, boardSize = 8) {
+    const cell = boardRect.width / boardSize;
+    return {
+      x: (x + 0.5) * cell,
+      y: (y + 0.5) * cell,
+    };
+  }
+
+  function renderArrows(boardEl, arrows = []) {
+    const overlay = boardEl?.querySelector(".arrow-layer");
+    if (!overlay) return;
+    overlay.innerHTML = "";
+
+    if (!arrows || !arrows.length) return;
+
+    const boardRect = boardEl.querySelector(".board-grid")?.getBoundingClientRect();
+    if (!boardRect || !boardRect.width) return;
+
+    arrows.forEach((arrow, index) => {
+      const from = squareCenter(arrow.from[0], arrow.from[1], boardRect);
+      const to = squareCenter(arrow.to[0], arrow.to[1], boardRect);
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const length = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+      const line = document.createElement("div");
+      line.className = `arrow-segment arrow-${arrow.type || "quiet"} arrow-role-${arrow.role || "pv"} arrow-rank-${arrow.rank || index + 1}`;
+      line.style.left = `${from.x}px`;
+      line.style.top = `${from.y}px`;
+      line.style.width = `${length}px`;
+      line.style.transform = `rotate(${angle}deg)`;
+      line.dataset.id = arrow.id || `arrow-${index}`;
+
+      const tip = document.createElement("span");
+      tip.className = "arrow-tip";
+      tip.textContent = "➜";
+      line.appendChild(tip);
+
+      overlay.appendChild(line);
+    });
+  }
+
+  CA.ui = CA.ui || {};
+  CA.ui.renderArrows = renderArrows;
+})(window);
+
+PCF_CONTENT_000035
+@END
+
+@FILE
+PATH=js/ui/boardView.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000036
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { BOARD_SIZE, PIECES, SIDES } = CA.constants;
+  const { coordToNotation } = CA.notation;
+
+  function pieceLabel(piece) {
+    switch (piece) {
+      case PIECES.WHITE_MAN: return "⛀";
+      case PIECES.WHITE_KING: return "⛁";
+      case PIECES.BLACK_MAN: return "⛂";
+      case PIECES.BLACK_KING: return "⛃";
+      default: return "";
+    }
+  }
+
+  function pieceSide(piece) {
+    if (piece > 0) return SIDES.WHITE;
+    if (piece < 0) return SIDES.BLACK;
+    return null;
+  }
+
+  function makeLabels() {
+    const files = Array.from({ length: BOARD_SIZE }, (_, x) => `<div class="board-label">${String.fromCharCode(97 + x)}</div>`).join("");
+    const ranks = Array.from({ length: BOARD_SIZE }, (_, y) => `<div class="board-label">${BOARD_SIZE - y}</div>`).join("");
+    return { files, ranks };
+  }
+
+  function renderHeatmap(boardEl, heatmap = []) {
+    const layer = boardEl.querySelector(".heatmap-layer");
+    const grid = boardEl.querySelector(".board-grid");
+    if (!layer || !grid) return;
+
+    layer.innerHTML = "";
+    if (!heatmap || !heatmap.length) return;
+
+    const boardRect = grid.getBoundingClientRect();
+    if (!boardRect.width) return;
+
+    const cell = boardRect.width / BOARD_SIZE;
+
+    heatmap.forEach((item, index) => {
+      const el = document.createElement("div");
+      el.className = `heatmap-cell heatmap-${item.kind || "soft"} heatmap-${item.level || "low"}`;
+      el.style.left = `${item.x * cell}px`;
+      el.style.top = `${item.y * cell}px`;
+      el.style.width = `${cell}px`;
+      el.style.height = `${cell}px`;
+      el.style.opacity = String(Math.min(0.9, 0.15 + (item.value / 100) * 0.75));
+      el.dataset.square = `${coordToNotation([item.x, item.y])}`;
+      el.dataset.rank = String(index + 1);
+      el.title = `${item.label}: ${item.value}`;
+      layer.appendChild(el);
+    });
+  }
+
+  function renderBoard(boardEl, state, selectedMoves, onSquareClick) {
+    if (!boardEl) return;
+    const { files, ranks } = makeLabels();
+
+    boardEl.innerHTML = `
+      <div class="board-frame">
+        <div class="board-corner"></div>
+        <div class="board-files">${files}</div>
+        <div class="board-ranks">${ranks}</div>
+        <div class="board-overlay">
+          <div class="heatmap-layer"></div>
+          <div class="arrow-layer"></div>
+        </div>
+        <div class="board-grid"></div>
+      </div>
+    `;
+
+    const grid = boardEl.querySelector(".board-grid");
+    const legalTargets = new Map();
+    for (const move of selectedMoves) legalTargets.set(`${move.to[0]},${move.to[1]}`, move);
+    const lastMove = state.lastMove || null;
+    const lastFrom = lastMove ? `${lastMove.from[0]},${lastMove.from[1]}` : null;
+    const lastTo = lastMove ? `${lastMove.to[0]},${lastMove.to[1]}` : null;
+
+    for (let y = 0; y < BOARD_SIZE; y += 1) {
+      for (let x = 0; x < BOARD_SIZE; x += 1) {
+        const cell = document.createElement("button");
+        const dark = (x + y) % 2 === 1;
+        const piece = state.board[y][x];
+        const isSelected = Boolean(state.selected && state.selected[0] === x && state.selected[1] === y);
+        const isLegalTarget = legalTargets.has(`${x},${y}`);
+        const isLastFrom = lastFrom === `${x},${y}`;
+        const isLastTo = lastTo === `${x},${y}`;
+
+        cell.type = "button";
+        cell.className = [
+          "cell",
+          dark ? "dark" : "light",
+          isSelected ? "selected" : "",
+          isLegalTarget ? "target" : "",
+          isLastFrom ? "last-from" : "",
+          isLastTo ? "last-to" : "",
+          piece ? `piece-${pieceSide(piece)}` : ""
+        ].filter(Boolean).join(" ");
+        cell.dataset.x = String(x);
+        cell.dataset.y = String(y);
+        cell.setAttribute("aria-label", `${coordToNotation([x, y])}${piece ? ` ${pieceLabel(piece)}` : ""}`);
+
+        if (piece) {
+          const pieceEl = document.createElement("span");
+          pieceEl.className = "piece";
+          pieceEl.textContent = pieceLabel(piece);
+          cell.appendChild(pieceEl);
+        }
+
+        if (isLegalTarget) {
+          const dot = document.createElement("span");
+          dot.className = "target-dot";
+          dot.textContent = "•";
+          cell.appendChild(dot);
+        }
+
+        cell.addEventListener("click", () => onSquareClick(x, y));
+        grid.appendChild(cell);
+      }
+    }
+
+    if (CA.ui.renderHeatmap) {
+      CA.ui.renderHeatmap(boardEl, state.analysis?.heatmap || []);
+    }
+    if (CA.ui.renderArrows) {
+      CA.ui.renderArrows(boardEl, state.analysis?.arrowAnnotations || []);
+    }
+  }
+
+  CA.ui = CA.ui || {};
+  CA.ui.renderHeatmap = renderHeatmap;
+  CA.ui.renderBoard = renderBoard;
+})(window);
+
+PCF_CONTENT_000036
+@END
+
+@FILE
+PATH=js/ui/events.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000037
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  function bindUI({ boardEl, newGameEl, undoEl, pauseEl, onCellClick, onNewGame, onUndo, onTogglePause }) {
+    if (boardEl) {
+      boardEl.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-x][data-y]");
+        if (!target) return;
+        onCellClick(Number(target.dataset.x), Number(target.dataset.y));
+      });
+    }
+    if (newGameEl) newGameEl.addEventListener("click", onNewGame);
+    if (undoEl) undoEl.addEventListener("click", onUndo);
+    if (pauseEl) pauseEl.addEventListener("click", onTogglePause);
+  }
+  CA.ui = CA.ui || {};
+  CA.ui.bindUI = bindUI;
+})(window);
+
+PCF_CONTENT_000037
+@END
+
+@FILE
+PATH=js/ui/panelView.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000038
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { moveToNotation } = CA.notation;
+  const { GAME_STATUS } = CA.constants;
+
+  function formatStatus(state) {
+    if (state.gameOver) {
+      if (state.draw) return "Empate";
+      return `Fim de jogo — vencedor: ${state.winner}`;
+    }
+    if (state.status === GAME_STATUS.PAUSED) return "Pausado";
+    return `Em andamento — turno: ${state.turn}`;
+  }
+
+  function renderMoveList(moves) {
+    if (!moves || !moves.length) return "<li>Nenhum lance encontrado</li>";
+    return moves.map((move, index) => `<li><strong>${index + 1}.</strong> ${move.notation || moveToNotation(move.move || move)}${move.move && move.move.promotion ? " (promoção)" : ""} <span class="score">[${move.score ?? ""}]</span></li>`).join("");
+  }
+
+  function renderFactorList(factors) {
+    if (!factors || !factors.length) return "<div class='meta'>Sem fatores detalhados.</div>";
+    return factors.map((factor) => `<div class="factor ${factor.value >= 0 ? "positive" : "negative"}">${factor.label}: ${factor.value}</div>`).join("");
+  }
+
+  function renderBullets(items, empty = "—") {
+    if (!items || !items.length) return `<li>${empty}</li>`;
+    return items.map((item) => `<li>${item}</li>`).join("");
+  }
+
+  function renderHeatmapSummary(analysis) {
+    const summary = CA.analysis.summarizeHeatmap(analysis.heatmap || []);
+    if (!summary || !summary.items || !summary.items.length) return "<div class='meta'>Sem mapa de ameaças relevante.</div>";
+    return `
+      <div class="meta">${summary.label}</div>
+      <ul class="move-list">
+        ${summary.items.map((cell) => `<li>${cell.square}: ${cell.label} <span class="score">[${cell.value}]</span></li>`).join("")}
+      </ul>
+    `;
+  }
+
+  function renderPanel(panelEl, state, selectedMoves) {
+    if (!panelEl) return;
+
+    const analysis = state.analysis || {};
+    const factors = analysis.lastEvaluation?.factors || {};
+    const weightedFactors = analysis.lastEvaluation?.weightedFactors || {};
+    const factorEntries = Object.entries(factors).map(([key, value]) => `<div class="meta">${key}: ${value}</div>`).join("");
+    const weightedEntries = Object.entries(weightedFactors).map(([key, value]) => `<div class="meta">${key} (ponderado): ${Math.round(value)}</div>`).join("");
+
+    const positionExplanation = CA.analysis.explainEvaluation(analysis.lastEvaluation);
+    const pv = CA.analysis.summarizePrincipalVariation(analysis.principalVariation || []);
+    const alternatives = CA.analysis.summarizeAlternatives(analysis.topMoves || [], analysis.bottomMoves || []);
+    const moveReport = CA.analysis.explainMoveReport(analysis.lastMoveReport);
+    const opening = analysis.opening || { name: "Abertura não identificada", description: "Aguarde alguns lances." };
+    const theme = analysis.theme || { name: "Equilibrado", description: "Tema padrão." };
+    const threats = CA.analysis.summarizeThreatAnnotations(analysis);
+
+    panelEl.innerHTML = `
+      <div class="panel-section">
+        <h2>Estado</h2>
+        <div class="status">${formatStatus(state)}</div>
+        <div class="meta">Jogadas legais selecionadas: ${selectedMoves.length}</div>
+        <div class="meta">Último lance: ${state.lastMove ? (state.lastMove.notation || moveToNotation(state.lastMove)) : "—"}</div>
+        <div class="meta">Abertura: <strong>${opening.name}</strong></div>
+        <div class="meta">${opening.description || ""}</div>
+        <div class="meta">Tema: <strong>${theme.name}</strong></div>
+        <div class="meta">${theme.description || ""}</div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Posição</h2>
+        <div class="meta">${positionExplanation?.summary || "Sem resumo"}</div>
+        <div class="meta">Score: ${positionExplanation?.score ?? "—"}</div>
+        <div class="meta">Mobilidade: ${positionExplanation?.mobility ?? "—"}</div>
+        <div class="factor-list">${renderFactorList(positionExplanation?.factors || [])}</div>
+        ${factorEntries}
+        ${weightedEntries}
+      </div>
+
+      <div class="panel-section">
+        <h2>Variante principal</h2>
+        <div class="meta">${pv.label || "Variante principal"}</div>
+        <div class="meta">${pv.notation || "—"}</div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Melhores e piores lances</h2>
+        <div class="subsection">
+          <h3>Top 3</h3>
+          <ol class="move-list">${renderMoveList(analysis.topMoves || [])}</ol>
+        </div>
+        <div class="subsection">
+          <h3>Piores 3</h3>
+          <ol class="move-list">${renderMoveList(analysis.bottomMoves || [])}</ol>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Último lance</h2>
+        <div class="status">${moveReport?.headline || "Sem lance recente"}</div>
+        <div class="meta">${moveReport?.body || "Jogue uma posição para receber uma explicação."}</div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Avisos / Tensão</h2>
+        <ul class="move-list">${renderBullets(threats, "Nenhum alerta")}</ul>
+        ${renderHeatmapSummary(analysis)}
+      </div>
+
+      <div class="panel-section">
+        <h2>Histórico</h2>
+        <div class="meta">Estados salvos: ${state.history.length}</div>
+        <div class="meta">Futuros salvos: ${state.future.length}</div>
+      </div>
+    `;
+  }
+
+  CA.ui = CA.ui || {};
+  CA.ui.renderPanel = renderPanel;
+})(window);
+
+PCF_CONTENT_000038
+@END
+
+@FILE
+PATH=tests/analysis.test.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000039
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+
+  function testExplainEvaluation() {
+    const result = CA.analysis.explainEvaluation({
+      score: 30,
+      summary: "equilibrada",
+      mobility: 4,
+      factors: { material: 10, mobility: 5, center: 0, promotionThreat: 15, safety: 0 },
+    });
+
+    if (!result || !Array.isArray(result.factors)) throw new Error("explainEvaluation should return structured data");
+  }
+
+  function testClassifyQuality() {
+    const q = CA.analysis.classifyMoveQuality(20);
+    if (!q || q.label !== "Boa") throw new Error("quality classifier should label moderate deltas as Boa");
+  }
+
+  function testOpeningDetection() {
+    const opening = CA.data.detectOpening([]);
+    if (!opening || typeof opening.name !== "string") throw new Error("opening detection should return structured data");
+  }
+
+  function testThemeLibrary() {
+    const theme = CA.data.getTheme("positional");
+    if (!theme || theme.id !== "positional") throw new Error("theme library should return the requested theme");
+  }
+
+  function testHeatmap() {
+    const heatmap = CA.analysis.buildThreatHeatmap(CA.board.createInitialBoard(), CA.constants.SIDES.WHITE, { themeId: "balanced" });
+    if (!Array.isArray(heatmap)) throw new Error("heatmap should be an array");
+  }
+
+  function runAnalysisTests() {
+    testExplainEvaluation();
+    testClassifyQuality();
+    testOpeningDetection();
+    testThemeLibrary();
+    testHeatmap();
+    return true;
+  }
+
+  CA.tests = CA.tests || {};
+  CA.tests.runAnalysisTests = runAnalysisTests;
+  if (typeof window !== "undefined") window.runAnalysisTests = runAnalysisTests;
+})(window);
+
+PCF_CONTENT_000039
+@END
+
+@FILE
+PATH=tests/engine.test.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000040
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+
+  function testEvaluationExists() {
+    const board = CA.board.createInitialBoard();
+    const result = CA.engine.evaluatePosition(board, CA.constants.SIDES.WHITE, {});
+    if (typeof result.score !== "number") throw new Error("evaluation must return a score");
+    if (!result.factors) throw new Error("evaluation must return factors");
+  }
+
+  function testSearchExists() {
+    const board = CA.board.createInitialBoard();
+    const result = CA.engine.findBestMove(board, CA.constants.SIDES.WHITE, 1, {});
+    if (!result.bestMove) throw new Error("search should return a best move");
+    if (typeof result.score !== "number") throw new Error("search must return numeric score");
+  }
+
+  function testSearchOnCapture() {
+    const board = CA.samples.createCaptureSample();
+    const result = CA.engine.findBestMove(board, CA.constants.SIDES.WHITE, 1, {});
+    if (!result.bestMove) throw new Error("search should choose a move in capture position");
+  }
+
+  function runEngineTests() {
+    testEvaluationExists();
+    testSearchExists();
+    testSearchOnCapture();
+    return true;
+  }
+
+  CA.tests = CA.tests || {};
+  CA.tests.runEngineTests = runEngineTests;
+  if (typeof window !== "undefined") window.runEngineTests = runEngineTests;
+})(window);
+
+PCF_CONTENT_000040
+@END
+
+@FILE
+PATH=tests/rules.test.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000041
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  function testInitialMoves() {
+    const board = CA.board.createInitialBoard();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!(whiteMoves.length > 0)) throw new Error("initial position should have legal moves");
+  }
+  function testMandatoryCapture() {
+    const board = CA.samples.createCaptureSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!(whiteMoves.length > 0)) throw new Error("capture position should produce legal moves");
+    if (!whiteMoves.every((move) => move.captures.length > 0)) throw new Error("only captures should be returned when available");
+  }
+  function testPromotion() {
+    const board = CA.samples.createPromotionSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!whiteMoves.some((move) => move.promotion)) throw new Error("promotion should be detected when reaching back rank");
+  }
+  function testLegality() {
+    const board = CA.board.createInitialBoard();
+    const candidate = { from:[1,5], to:[0,4], captures:[], path:[[1,5],[0,4]], promotion:false, kind:"quiet" };
+    if (!CA.legality.isLegalMove(board, CA.constants.SIDES.WHITE, candidate)) throw new Error("one opening move should be legal");
+    if (!CA.legality.findMatchingLegalMove(board, CA.constants.SIDES.WHITE, candidate)) throw new Error("candidate should match one legal move");
+  }
+  function testKingCapture() {
+    const board = CA.samples.createKingCaptureSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!whiteMoves.some((move) => move.captures.length >= 1)) throw new Error("king capture should be generated");
+  }
+  function testMultiCapture() {
+    const board = CA.samples.createMultiCaptureSample();
+    const whiteMoves = CA.moveGenerator.generateLegalMoves(board, CA.constants.SIDES.WHITE);
+    if (!whiteMoves.some((move) => move.captures.length >= 2)) throw new Error("multi capture should be generated");
+  }
+  function runRulesTests() {
+    testInitialMoves();
+    testMandatoryCapture();
+    testPromotion();
+    testLegality();
+    testKingCapture();
+    testMultiCapture();
+    return true;
+  }
+  CA.tests = CA.tests || {};
+  CA.tests.runRulesTests = runRulesTests;
+  if (typeof window !== "undefined") window.runRulesTests = runRulesTests;
+})(window);
+
+PCF_CONTENT_000041
+@END
+
+@FILE
+PATH=tests/samples.js
+LANGUAGE=javascript
+@CONTENT PCF_CONTENT_000042
+(function (global) {
+  const CA = global.CheckersAnalyzer = global.CheckersAnalyzer || {};
+  const { PIECES } = CA.constants;
+  function createCaptureSample() {
+    return [
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,PIECES.BLACK_MAN,0,0,0,0],
+      [0,0,PIECES.WHITE_MAN,0,0,0,0,0],
+      [0,0,0,0,PIECES.BLACK_MAN,0,0,0],
+      [0,0,0,0,0,PIECES.WHITE_MAN,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+    ];
+  }
+  function createPromotionSample() {
+    return [
+      [0,0,0,0,0,0,0,0],
+      [PIECES.WHITE_MAN,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+    ];
+  }
+  function createKingCaptureSample() {
+    return [
+      [0,0,0,0,0,0,0,PIECES.BLACK_MAN],
+      [0,0,0,0,0,0,PIECES.WHITE_KING,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,PIECES.BLACK_MAN,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,PIECES.WHITE_MAN,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+    ];
+  }
+  function createMultiCaptureSample() {
+    return [
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,PIECES.WHITE_MAN,0,0,0,0,0],
+      [0,0,0,PIECES.BLACK_MAN,0,0,0,0],
+      [0,0,0,0,PIECES.BLACK_MAN,0,0,0],
+      [0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0],
+    ];
+  }
+  CA.samples = { createCaptureSample, createPromotionSample, createKingCaptureSample, createMultiCaptureSample };
+})(window);
+
+PCF_CONTENT_000042
+@END
